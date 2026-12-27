@@ -113,7 +113,7 @@ const FUNCTIONS = [
   'finoraAIEntityAmount', 'finoraAIEntityName', 'finoraAIParseCreateEntity', 'finoraAIParseActions', 'finoraAIParseCombined', 'finoraAIActionSummary', 'finoraAIApplyActions',
   'confirmPendingAIAction', 'cancelPendingAIAction', 'finoraAIPendingPreviewReply', 'finoraAIEditPendingPreview', 'finoraAICasualReply', 'parseAndCreateLocalAITransaction', 'finoraGeminiGenerate', 'finoraGeminiText',
   'finoraAICurrentMonthInfo', 'renderAIChatMessagesHTML', 'refreshAIChatBox', 'scrollAIChatToBottom', 'formatHumanDate', 'notificationPaymentAlertLevel', 'toggleNotificationSection', 'getPassiveYieldStats', 'calculateAccumulatedUntil',
-  'createDefaultState','finoraValidBirthdayDate','finoraBirthdayAge','finoraSeasonThemeForDate','finoraNewYearPlan','finoraFormatCountdown','mergeWithDefaults','finoraDeviceId','hslToHex','normalizeNotificationAdvanceDays','normalizeDismissedNotificationKeys','getDismissedNotificationKeys','getNotificationAdvanceDays','notifDateOnly','notifDateStr','notifAddDays','notifDiffDays','notifShortDate','urlBase64ToUint8Array','pushSubscriptionId','pushClosedSectionHtml','subscriptionUsesKey','finoraProjectionMonthPickerHtml','shiftProjectionPickerYear','finoraClampUiZoom','finoraUiZoom','finoraApplyUiZoom','finoraSetUiZoom','finoraStepUiZoom','finoraZoomControlHtml','openFinoraZoomModal','finoraLockBackgroundScroll','finoraUnlockBackgroundScroll','finoraOnboardingFlags','finoraSaveOnboardingFlags','finoraIsDemoActive','finoraIsEmptyState','finoraHasRealData','finoraEmptyStateHtml','finoraDemoBannerHtml','buildFinoraDemoState','finoraMailAppHref','finoraTutorialProgress','finoraSaveTutorialProgress','finoraTourPlace','finoraTicketStatus','finoraTermsAccepted','loadLocalState','openSettingsModal','finoraUpdateSettingsHtml','finoraUpdateStatusText','finoraUpdateNotesHtml','finoraIsNativeApp',
+  'createDefaultState','finoraValidBirthdayDate','finoraBirthdayAge','finoraSeasonThemeForDate','finoraNewYearPlan','finoraFormatCountdown','mergeWithDefaults','finoraDeviceId','hslToHex','normalizeNotificationAdvanceDays','normalizeDismissedNotificationKeys','getDismissedNotificationKeys','getNotificationAdvanceDays','notifDateOnly','notifDateStr','notifAddDays','notifDiffDays','notifShortDate','urlBase64ToUint8Array','pushSubscriptionId','pushClosedSectionHtml','subscriptionUsesKey','finoraProjectionMonthPickerHtml','shiftProjectionPickerYear','finoraClampUiZoom','finoraUiZoom','finoraApplyUiZoom','finoraSetUiZoom','finoraStepUiZoom','finoraZoomControlHtml','openFinoraZoomModal','finoraLockBackgroundScroll','finoraUnlockBackgroundScroll','finoraOnboardingFlags','finoraSaveOnboardingFlags','finoraIsDemoActive','finoraIsEmptyState','finoraHasRealData','finoraEmptyStateHtml','finoraDemoBannerHtml','buildFinoraDemoState','finoraMailAppHref','finoraTutorialProgress','finoraSaveTutorialProgress','finoraTourPlace','finoraTicketStatus','finoraTermsAccepted','loadLocalState','openSettingsModal','finoraUpdateSettingsHtml','finoraUpdateStatusText','finoraUpdateNotesHtml','finoraIsNativeApp','finoraBankCleanConcept','finoraBankCategoryId',
 ];
 
 function makeWorld() {
@@ -2723,7 +2723,7 @@ test('FINORA 2.1: logo completo sin fondo, dona barrido y versión en Ajustes', 
   assert.match(html, /@keyframes finoraLegendIn/);
   assert.match(html, /@keyframes finoraBarGrow/);
   // Versión hasta abajo en Configuración/Ajustes.
-  assert.match(html, /const FINORA_VERSION = '2\.5\.4';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.7';/);
   assert.match(html, /FINORA IA · Versión \$\{FINORA_VERSION\}/);
 });
 
@@ -2736,7 +2736,7 @@ test('Cuentas desplegables: débito comprimida por defecto, TDC abierta', () => 
   assert.match(html, /\$\{finoraDebitSectionExpanded \? appState\.debitAccounts\.map/);
   assert.match(html, /\$\{!finoraCreditSectionExpanded \? '' : appState\.creditCards\.length === 0/);
   assert.match(html, /toggleFinoraDebitSection,\n      toggleFinoraCreditSection,/);
-  assert.match(html, /const FINORA_VERSION = '2\.5\.4';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.7';/);
 });
 
 
@@ -2767,7 +2767,7 @@ test('FINORA 2.3.1: moneda desplegable y rendimientos integrados en Cuentas', ()
   const msiAt = html.indexOf('${finoraMsiPurchasesHtml()}', overview);
   assert.ok(overview > -1 && yieldAt > overview && yieldAt < msiAt);
   assert.doesNotMatch(html, /finora-yield-card glass-card/);
-  assert.match(html, /const FINORA_VERSION = '2\.5\.4';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.7';/);
 });
 
 test('FINORA 2.3.3: barras se llenan y números incrementan en Resumen, Categorías y Metas', () => {
@@ -2790,7 +2790,7 @@ test('FINORA 2.3.3: barras se llenan y números incrementan en Resumen, Categor�
   assert.match(html, /finoraCountUpHtml\('goalBalance-' \+ g\.id, calc\.currentBalance\)/);
   assert.match(html, /finoraCountUpHtml\('goalPct-' \+ g\.id, calc\.pct, '', 'pct'\)/);
   assert.match(html, /delete finoraCountUpPrev\[k\]/);
-  assert.match(html, /const FINORA_VERSION = '2\.5\.4';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.7';/);
 });
 
 
@@ -2801,7 +2801,7 @@ test('FINORA 2.3.5: sin diálogos nativos, confirmación propia FINORA', () => {
   assert.match(html, /confirmText: 'Sí, guardar', cancelText: 'No, cancelar', danger: true/);
   assert.match(html, /async function saveTransactionForm/);
   assert.match(html, /whitespace-pre-line/);
-  assert.match(html, /const FINORA_VERSION = '2\.5\.4';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.7';/);
 });
 
 test('FINORA 2.3.5: duplicado solo mismo día', () => {
@@ -2842,7 +2842,7 @@ test('FINORA 2.4.0: diseños temáticos por fecha y cumpleaños opcional', () =>
   assert.match(html, /Diseños temáticos/);
   assert.match(html, /previewFinoraSeasonTheme/);
   assert.match(html, /finoraSeasonBurst\(event\.clientX/);
-  assert.match(html, /const FINORA_VERSION = '2\.5\.4';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.7';/);
 });
 
 test('FINORA 2.4.3: splash estética FINORA con dibujos y gorro en el logo', () => {
@@ -2850,7 +2850,7 @@ test('FINORA 2.4.3: splash estética FINORA con dibujos y gorro en el logo', () 
   assert.match(html, /data-splash-theme/);
   assert.match(html, /seasonalThemesEnabled!==false/);
   assert.match(html, /¡Feliz Navidad!/);
-  assert.doesNotMatch(html, /data:image\/webp;base64/);
+  assert.match(html, /--finora-logo-exacto:url\("data:image\/webp;base64,/);
   assert.doesNotMatch(html, /finoraSplashPhoto/);
   assert.match(html, /finora-splash-peek/);
   assert.match(html, /finora-splash-cross/);
@@ -2885,7 +2885,7 @@ test('FINORA 2.4.6: lector avisa correos bancarios y pide permiso si falta', () 
   assert.match(html, /correos bancarios/);
   assert.match(html, /Falta el permiso de notificaciones de FINORA/);
   assert.match(html, /requestFinoraNotificationPermission/);
-  assert.match(html, /const FINORA_VERSION = '2\.5\.4';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.7';/);
 });
 
 // --- Actualizaciones (2.4.7): comparador, manifiesto y decisión ---
@@ -2952,8 +2952,8 @@ test('actualizaciones: decisión web vs app Android', () => {
 });
 
 test('FINORA 2.4.8: sistema de actualización en Ajustes, banner y tutorial', () => {
-  assert.match(html, /const FINORA_VERSION = '2\.5\.4';/);
-  assert.match(html, /const FINORA_APK_VERSION_CODE = 33;/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.7';/);
+  assert.match(html, /const FINORA_APK_VERSION_CODE = 36;/);
   assert.match(html, /version\.json/);
   assert.match(html, /Buscar actualización/);
   assert.match(html, /Actualización disponible/);
@@ -3023,8 +3023,8 @@ test('FINORA 2.4.8 regresión: Perfil incluye Fecha de cumpleaños y Ajustes no 
 
 
 test('FINORA 2.5.2: el APK descargado se borra solo después de actualizar', () => {
-  assert.match(html, /const FINORA_VERSION = '2\.5\.4';/);
-  assert.match(html, /const FINORA_APK_VERSION_CODE = 33;/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.7';/);
+  assert.match(html, /const FINORA_APK_VERSION_CODE = 36;/);
   assert.match(html, /setPendingUpdateVersionCode\?\.\(m\.apkVersionCode \|\| 0\)/);
   // Limpieza nativa en ambas rutas (Capacitor y manual), solo el APK de updates
   for (const rel of ['../../finora-apk/android/app/src/main/java/com/finoraia/app/MainActivity.java',
@@ -3042,16 +3042,17 @@ test('FINORA 2.5.2: el APK descargado se borra solo después de actualizar', () 
   }
 });
 
-test('FINORA 2.5.4 Año Nuevo espectacular: logo exacto alto, cuenta regresiva, prueba 11:38 p.m. y animación no se quita, celebración una vez y tema 1 ene', () => {
+test('FINORA 2.5.5 Año Nuevo: logo antiguo hasta 31 dic, sin celebración de prueba, cuenta regresiva, celebración/logo nuevo solo 1 ene', () => {
   const w = makeWorld();
   assert.equal(w.finoraSeasonThemeForDate(new Date(2027,0,1)), 'anonuevo');
   assert.equal(w.finoraSeasonThemeForDate(new Date(2027,0,1), '2000-01-01'), 'anonuevo');
-  const before = w.finoraNewYearPlan(new Date(Date.UTC(2026,11,27,5,37,0)), false, false);
+  // Antes del 1-ene-2027 NO hay celebración: solo cuenta regresiva.
+  const before = w.finoraNewYearPlan(new Date(2026,11,27,0,21,0), false, false);
   assert.equal(before.mode, 'countdown');
-  assert.equal(before.target, Date.UTC(2026,11,27,5,38,0));
-  const test = w.finoraNewYearPlan(new Date(Date.UTC(2026,11,27,5,39,0)), false, false);
-  assert.deepEqual([test.mode, test.fromYear, test.toYear, test.test], ['celebration', 2026, 2027, true]);
-  assert.notEqual(w.finoraNewYearPlan(new Date(Date.UTC(2026,11,27,5,40,0)), true, false).mode, 'celebration');
+  assert.equal(before.target, new Date(2027,0,1).getTime());
+  assert.notEqual(w.finoraNewYearPlan(new Date(2026,11,31,23,59,0), false, false).mode, 'celebration');
+  const jan1_2027 = w.finoraNewYearPlan(new Date(2027,0,1,9,0,0), false, false);
+  assert.deepEqual([jan1_2027.mode, jan1_2027.fromYear, jan1_2027.toYear], ['celebration', 2026, 2027]);
   const jan1 = w.finoraNewYearPlan(new Date(2028,0,1,9,0,0), false, false);
   assert.deepEqual([jan1.mode, jan1.fromYear, jan1.toYear], ['celebration', 2027, 2028]);
   assert.equal(w.finoraNewYearPlan(new Date(2028,0,1,9,0,0), false, true).mode, '');
@@ -3061,7 +3062,10 @@ test('FINORA 2.5.4 Año Nuevo espectacular: logo exacto alto, cuenta regresiva, 
   assert.equal(w.finoraFormatCountdown(90061000), '1d 01:01:01');
   assert.equal(w.finoraFormatCountdown(3661000), '01:01:01');
   assert.match(html, /finora-splash-countdown/);
-  assert.match(html, /finora_newyear_test_2026_2338_seen/);
+  assert.match(html, /localStorage\.removeItem\('finora_newyear_test_2026_2338_seen'\)/);
+  assert.doesNotMatch(html, /Prueba de Año Nuevo/);
+  assert.match(html, /html\.finora-logo-nuevo \.finora-logo-full\{background-image:var\(--finora-logo-exacto\)\}/);
+  assert.match(html, /\.finora-logo-full\{background-image:var\(--finora-logo-antiguo\)/);
   assert.match(html, /finora_newyear_seen_/);
   assert.match(html, /finora-newyear-old/);
   assert.match(html, /finora-newyear-new/);
@@ -3071,7 +3075,6 @@ test('FINORA 2.5.4 Año Nuevo espectacular: logo exacto alto, cuenta regresiva, 
   assert.match(html, /finora-newyear-canvas/);
   assert.match(html, /finora-newyear-count/);
   assert.match(html, /finoraDigitDust/);
-  assert.match(html, /Prueba de Año Nuevo · 11:24 p\.m\./);
   assert.match(html, /finora-logo-swap-old/);
   assert.match(html, /finora-logo-swap-new/);
   assert.ok(html.includes('--finora-logo-exacto:url("data:image/webp;base64,'));
@@ -3085,4 +3088,44 @@ test('FINORA 2.5.4 Año Nuevo espectacular: logo exacto alto, cuenta regresiva, 
   assert.match(html, /getElementById\('finora-splash'\)\) \{ setTimeout\(finoraShowUpdateBanner/);
   assert.match(html, /#dp-popover-prof-birthday/);
   assert.match(html, /items-start/);
+});
+
+
+test('FINORA 2.5.7 lector: concepto genérico/duplicado y categoría por comercio', () => {
+  const w = makeWorld();
+  w.appState.categories = [
+    { id:'super', name:'Supermercado', type:'expense' },
+    { id:'trans', name:'Transporte', type:'expense' },
+    { id:'comida', name:'Comida', type:'expense' },
+    { id:'serv', name:'Servicios y Hogar', type:'expense' },
+    { id:'otros', name:'Otros', type:'expense' },
+  ];
+  const cases = [
+    [{ concept:'Conoce más detalles. Conoce más detalles.', bank:'Mercado Pago', categoryHint:'Transporte' }, 'Mercado Pago', 'trans'],
+    [{ concept:'UberFlex', bank:'Mercado Pago' }, 'UberFlex', 'trans'],
+    [{ concept:'Pagaste a DiDi. Conoce más detalles.', bank:'Mercado Pago' }, 'DiDi', 'trans'],
+    [{ concept:'Compra en Walmart. Ver detalles', bank:'BBVA' }, 'Walmart', 'super'],
+    [{ concept:'Cargo en Netflix', bank:'Nu' }, 'Netflix', 'otros'],
+    [{ concept:'Debitamos de tu cuenta por tu compra en Nayax. Conoce más detalles.', bank:'Mercado Pago' }, 'Nayax', 'comida'],
+    [{ concept:'Debitamos de tu cuenta por UberFlex', bank:'Mercado Pago' }, 'UberFlex', 'trans'],
+    [{ concept:'Debitamos de tu cuenta por OXXO', bank:'Mercado Pago' }, 'OXXO', 'otros'],
+    [{ concept:'Comercio Desconocido', bank:'Mercado Pago' }, 'Comercio Desconocido', 'otros'],
+    [{ concept:'Pago a CFE. Toca para ver', bank:'Hey Banco' }, 'CFE', 'serv'],
+  ];
+  for (const [it, concept, cat] of cases) {
+    assert.equal(w.finoraBankCleanConcept(it), concept, JSON.stringify(it));
+    assert.equal(w.finoraBankCategoryId(it), cat, JSON.stringify(it));
+  }
+  // Parser nativo: patrones y anti-duplicado en ambas rutas.
+  for (const rel of ['../../finora-apk/manual/src/com/finoraia/app/FinoraNotificationListener.java',
+                     '../../finora-apk/android/app/src/main/java/com/finoraia/app/FinoraNotificationListener.java']) {
+    const java = readFileSync(new URL(rel, import.meta.url), 'utf8');
+    assert.match(java, /pagaste/);
+    assert.match(java, /conoce m\[aá\]s detalles/);
+    assert.match(java, /have\.contains\(add\)/);
+    assert.match(java, /categoryHint\(concept/);
+    assert.match(java, /uberflex/);
+    assert.match(java, /merchantFrom\(title\)/);
+    assert.match(java, /debitamos/);
+  }
 });

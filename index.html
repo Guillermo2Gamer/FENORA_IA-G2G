@@ -3609,8 +3609,8 @@ clover:`<g fill="#22C55E" stroke="#15803D" stroke-width="3"><circle cx="35" cy="
 
     // Dinero incrementando: al abrir FINORA y al cambiar de mes/valor, las
     // cifras principales cuentan desde el valor anterior (o desde 0).
-    const FINORA_VERSION = '2.5.6';
-    const FINORA_APK_VERSION_CODE = 33;
+    const FINORA_VERSION = '2.5.7';
+    const FINORA_APK_VERSION_CODE = 36;
 
     // ===== Actualizaciones de FINORA =====
     // Manifiesto público version.json en el repo. Al publicar una versión
@@ -6965,7 +6965,7 @@ clover:`<g fill="#22C55E" stroke="#15803D" stroke-width="3"><circle cx="35" cy="
             <div class="flex items-center justify-between gap-2">
               <div class="min-w-0">
                 <div class="text-xs font-bold text-white truncate">${title} ${when ? '· ' + escapeHTML(when) : ''}</div>
-                <div class="text-[10px] text-zinc-400 truncate">${escapeHTML(it.concept || '')}</div>
+                <div class="text-[10px] text-zinc-400 truncate">${escapeHTML(finoraBankCleanConcept(it))}</div>
                 <div class="text-[10px] ${match ? 'text-emeraldAccent' : 'text-amber-400'}">${accountLine}</div>
               </div>
               <div class="text-sm font-extrabold ${isTransfer ? 'text-electricBlue' : (it.type === 'income' ? 'text-emeraldAccent' : 'text-coralAccent')} shrink-0">${isTransfer ? '' : (it.type === 'income' ? '+' : '−')}$${Number(it.amount || 0).toFixed(2)}</div>
@@ -7034,6 +7034,46 @@ clover:`<g fill="#22C55E" stroke="#15803D" stroke-width="3"><circle cx="35" cy="
       try { window.FinoraNative?.removeBankSuggestion?.(finoraPendingBankSuggestionId); } catch (_) {}
       finoraPendingBankSuggestionId = '';
     }
+
+    // Lector: el texto genérico del banco nunca es concepto, aunque la
+    // sugerencia se haya guardado con una versión vieja de la app.
+    function finoraBankCleanConcept(it) {
+      const raw = String(it?.concept || '').trim();
+      const generic = /conoce m[aá]s detalles?|ver (m[aá]s )?detalles?|toca para (ver|abrir|conocer)|revisa (el|tu) (movimiento|detalle)|consulta (el|tu) (movimiento|saldo|detalle)|m[aá]s informaci[oó]n|abre la app|ingresa a la app/gi;
+      let c = raw.replace(generic, ' ').replace(/\$\s?[0-9,]+(?:\.[0-9]{2})?/g, ' ').replace(/\s+/g, ' ').replace(/^[\s.,;:·|-]+|[\s.,;:·|-]+$/g, '').trim();
+      const m = c.match(/^(?:debitamos\s+(?:de tu cuenta\s+)?|se\s+debit[oó]\s+(?:de tu cuenta\s+)?)(?:por\s+(?:tu\s+)?(?:compra|pago)\s+(?:en|a)\s+|por\s+|en\s+|a\s+)(.+)$/i)
+        || c.match(/^(?:pagaste|compraste|gastaste|enviaste|transferiste)\s+(?:a|en)\s+(.+)$/i)
+        || c.match(/^(?:compra|cargo|consumo|pago)\s+(?:en|a)\s+(.+)$/i)
+        || c.match(/^(?:recibiste|te enviaron|te transfirieron|te depositaron)\s+de\s+(.+)$/i);
+      if (m) c = m[1].trim();
+      // Duplicado exacto "X. X." -> una vez.
+      const half = c.match(/^(.{2,}?)[.\s]+\1[.\s]*$/i);
+      if (half) c = half[1].trim();
+      return c || String(it?.bank || 'Movimiento');
+    }
+    function finoraBankCategoryId(it) {
+      const norm = (v) => String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const concept = norm(finoraBankCleanConcept(it));
+      const hint = norm(it?.categoryHint || '');
+      let wanted = [];
+      if (/transporte|viaje/.test(hint) || /\b(uber|uberflex|didi|cabify|indrive|taxi|metro|autobus|gasolina|pemex|shell|estacionamiento|caseta|peaje)\b/.test(concept)) wanted = ['transporte', 'viaje', 'viajes', 'movilidad'];
+      else if (/tienda/.test(hint) || /\b(oxxo|seven eleven|7 eleven|tienda|abarrotes)\b/.test(concept)) wanted = ['tienda', 'otros', 'general'];
+      else if (/supermercado|despensa/.test(hint) || /\b(walmart|soriana|chedraui|aurrera|costco|supermercado)\b/.test(concept)) wanted = ['supermercado', 'despensa', 'super'];
+      else if (/comida/.test(hint) || /\b(restaurante|tacos|pizza|burger|mcdonalds|kfc|starbucks|dominos|rappi|nayax|vending|expendedora)\b/.test(concept)) wanted = ['comida', 'restaurante'];
+      else if (/suscripcion/.test(hint) || /\b(netflix|spotify|disney|hbo|youtube premium)\b/.test(concept)) wanted = ['suscripciones', 'suscripcion', 'entretenimiento'];
+      else if (/servicios|hogar/.test(hint) || /\b(cfe|telmex|izzi|totalplay|internet|telcel|recarga)\b/.test(concept)) wanted = ['servicios', 'hogar'];
+      else if (/salud/.test(hint) || /\b(farmacia|hospital|doctor|medico)\b/.test(concept)) wanted = ['salud'];
+      const type = it?.type === 'income' ? 'income' : 'expense';
+      const cats = (appState.categories || []).filter(c => c.type === type);
+      if (wanted.length) {
+        const cat = cats.find(c => wanted.some(w => norm(c.name).includes(w)));
+        if (cat) return cat.id;
+      }
+      // Sin pista: neutra/Otros, nunca Supermercado por ser la primera.
+      const neutral = cats.find(c => /^(otros|otro|general|otros gastos|sin categoria)$/.test(norm(c.name).trim()))
+        || cats.find(c => !/supermercado|despensa|super/.test(norm(c.name)));
+      return neutral?.id || '';
+    }
     function registerBankSuggestion(id) {
       const it = finoraBankSuggestions().find(x => x.id === id);
       // La sugerencia se borra hasta GUARDAR: si el formulario se cierra o la
@@ -7076,12 +7116,22 @@ clover:`<g fill="#22C55E" stroke="#15803D" stroke-width="3"><circle cx="35" cy="
       const title = document.getElementById('tx-title');
       const amount = document.getElementById('tx-amount');
       const account = document.getElementById('tx-account');
-      if (title) title.value = it.concept || it.bank;
+      if (title) title.value = finoraBankCleanConcept(it);
       if (amount) amount.value = Number(it.amount || 0).toFixed(2);
       if (account) {
         account.value = match.kind + ':' + match.id;
         const lbl = document.getElementById('dd-label-tx-account');
         if (lbl) lbl.textContent = (match.kind === 'credit' ? 'TDC • ' : 'Débito • ') + match.name;
+      }
+      const bankCatId = finoraBankCategoryId(it);
+      if (bankCatId) {
+        const catInput = document.getElementById('tx-category');
+        const cat = (appState.categories || []).find(c => c.id === bankCatId);
+        if (catInput && cat) {
+          catInput.value = bankCatId;
+          const catLbl = document.getElementById('dd-label-tx-category');
+          if (catLbl) catLbl.textContent = cat.name + ' (' + (cat.type === 'income' ? 'Ingreso' : 'Gasto') + ')';
+        }
       }
       if (!modalTxConfirmed) toggleModalTxConfirmed();
       showToast('Revisa y guarda el movimiento', 'info');
