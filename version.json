@@ -1,21 +1,21 @@
 {
   "app": "FINORA IA",
-  "version": "2.5.3",
-  "webVersion": "2.5.3",
-  "apkVersion": "2.5.3",
-  "apkVersionCode": 32,
+  "version": "2.5.4",
+  "webVersion": "2.5.4",
+  "apkVersion": "2.5.4",
+  "apkVersionCode": 33,
   "releasedAt": "2026-12-26",
   "notes": [
     "Animación de Año Nuevo corregida: ya no se quita antes de terminar.",
-    "Prueba de Año Nuevo hoy a las 11:24 p.m.",
-    "Logo nuevo exacto e icono tras la celebración."
+    "Prueba de Año Nuevo hoy a las 11:38 p.m.",
+    "Animación fluida con tope de 144 FPS."
   ],
-  "apkUrl": "https://guillermo2gamer.github.io/Finanzas-G2G/FINORA-IA-2.5.3.apk.b64.1",
-  "apkSha256": "c860d31e48d1d6179439cde845c23bd3be2fdc9092bcde7f542d12cd5c25cf23",
+  "apkUrl": "https://guillermo2gamer.github.io/Finanzas-G2G/FINORA-IA-2.5.4.apk.b64.1",
+  "apkSha256": "ee3c6e59fa10b9e4bd045c52154f063f8b5e790a37bda0273b1f7eb589ff517c",
   "webUrl": "https://guillermo2gamer.github.io/Finanzas-G2G/",
   "apkParts": [
-    "https://guillermo2gamer.github.io/Finanzas-G2G/FINORA-IA-2.5.3.apk.b64.1",
-    "https://guillermo2gamer.github.io/Finanzas-G2G/FINORA-IA-2.5.3.apk.b64.2",
-    "https://guillermo2gamer.github.io/Finanzas-G2G/FINORA-IA-2.5.3.apk.b64.3"
+    "https://guillermo2gamer.github.io/Finanzas-G2G/FINORA-IA-2.5.4.apk.b64.1",
+    "https://guillermo2gamer.github.io/Finanzas-G2G/FINORA-IA-2.5.4.apk.b64.2",
+    "https://guillermo2gamer.github.io/Finanzas-G2G/FINORA-IA-2.5.4.apk.b64.3"
   ]
 }
