@@ -28,10 +28,13 @@ FINORA revisa `version.json` al abrir, al entrar a Ajustes y con el botón
    SHA-256 es el del APK.
 3. Actualiza `version.json`: version, webVersion, apkVersion,
    apkVersionCode, releasedAt, notes, apkParts y apkSha256 del APK.
-   En `notes` pon solo un resumen breve y genérico de la actualización,
-   sin detalle técnico ni de funciones concretas. Ejemplos: «Corrección
-   de bugs.», «Mejora de interfaz.», «Mejoras de rendimiento.» o una
-   combinación corta de esas ideas.
+   En `notes` pon solo novedades breves por área, en una o dos líneas
+   cortas, sin detalle técnico ni explicación de cómo se hizo. Nombra el
+   área afectada o mejorada, sin describir el bug concreto ni la función
+   interna. Ejemplos: «Corrección de bugs de notificaciones.»,
+   «Mejora de notificaciones.», «Corrección de interfaz duplicada.»,
+   «Corrección de toques falsos de pantalla.», «Mejora de interfaz.»,
+   «Mejoras de rendimiento.» o una combinación corta de esas ideas.
 4. Publica primero las 3 partes y después index.html, sw.js, version.json.
    FINORA avisa sola en cuanto el manifiesto nuevo está en línea.
 
