@@ -1,6 +1,7 @@
 <div align="center">
 
-<img width="1030" alt="FINORA IA — Inteligencia para tus finanzas" src="https://github.com/user-attachments/assets/3e856a91-59d9-4a3f-8c4c-a90939847f04" />
+<img width="1030" alt="FINORA IA — Inteligencia para tus finanzas" src="https://github.com/user-attachments/assets/3e856a91-59d9-4a3f-8c4c-a90939847f04![Uploading 1798294111301.png…]()
+" />
 
 # FINORA IA
 
