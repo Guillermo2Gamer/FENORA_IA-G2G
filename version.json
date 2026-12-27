@@ -9,10 +9,10 @@
     "Animación de Año Nuevo corregida: ya no se quita antes de terminar.",
     "Prueba de Año Nuevo hoy a las 11:38 p.m.",
     "Animación fluida con tope de 144 FPS.",
-    "El icono antiguo se queda hasta el 1 de enero; el nuevo llega con Año Nuevo."
+    "El icono antiguo se queda hasta el 1 de enero; el nuevo llega sin fondo, solo la forma."
   ],
   "apkUrl": "https://guillermo2gamer.github.io/Finanzas-G2G/FINORA-IA-2.5.4.apk.b64.1",
-  "apkSha256": "714371b395a166d89d847fc9a1f870046aeaeebf449bdba7630bce1b413a3fdd",
+  "apkSha256": "513ad97d9090eb79e6ee1327447ccdfae051fab7c8dcabfa39627b85495a1881",
   "webUrl": "https://guillermo2gamer.github.io/Finanzas-G2G/",
   "apkParts": [
     "https://guillermo2gamer.github.io/Finanzas-G2G/FINORA-IA-2.5.4.apk.b64.1",
