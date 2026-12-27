@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://guillermo2gamer.github.io/FENORA_IA-G2G/sitemap.xml
