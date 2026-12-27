@@ -3609,8 +3609,8 @@ clover:`<g fill="#22C55E" stroke="#15803D" stroke-width="3"><circle cx="35" cy="
 
     // Dinero incrementando: al abrir FINORA y al cambiar de mes/valor, las
     // cifras principales cuentan desde el valor anterior (o desde 0).
-    const FINORA_VERSION = '2.5.7';
-    const FINORA_APK_VERSION_CODE = 36;
+    const FINORA_VERSION = '2.5.8';
+    const FINORA_APK_VERSION_CODE = 37;
 
     // ===== Actualizaciones de FINORA =====
     // Manifiesto público version.json en el repo. Al publicar una versión
@@ -7037,8 +7037,28 @@ clover:`<g fill="#22C55E" stroke="#15803D" stroke-width="3"><circle cx="35" cy="
 
     // Lector: el texto genérico del banco nunca es concepto, aunque la
     // sugerencia se haya guardado con una versión vieja de la app.
+    function finoraBankIsRefund(it) {
+      if (it?.refund) return true;
+      const raw = String(it?.concept || '');
+      return /te devolvimos|devolvimos|devolvi[oó]|reembols|devoluci[oó]n|te regresamos/i.test(raw);
+    }
+    function finoraBankMerchant(it) {
+      const fromField = String(it?.merchant || '').trim();
+      if (fromField) return fromField;
+      const raw = String(it?.concept || '').trim();
+      const m = raw.match(/por\s+(?:el|tu)\s+(?:pago|compra)\s+(?:a|en)\s+(.+)$/i)
+        || raw.match(/^(?:devoluci[oó]n|reembolso)\s+(?:de\s+tu\s+(?:pago|compra)\s+(?:a|en)\s+|de\s+|por\s+)?(.+)$/i)
+        || raw.match(/^(?:pagaste|compraste|gastaste)\s+(?:a|en)\s+(.+)$/i);
+      if (!m) return '';
+      const cand = m[1].replace(/\s+(del|de la|el)\s+\d{1,2}.*$/i, '').replace(/[\s.,;:·|-]+$/, '').trim();
+      return /^(te devolvimos|devolvimos|reembolso|devoluci[oó]n)$/i.test(cand) ? '' : cand;
+    }
     function finoraBankCleanConcept(it) {
       const raw = String(it?.concept || '').trim();
+      if (finoraBankIsRefund(it)) {
+        const merchant = finoraBankMerchant(it);
+        return 'Devolución' + (merchant ? ' ' + merchant : '');
+      }
       const generic = /conoce m[aá]s detalles?|ver (m[aá]s )?detalles?|toca para (ver|abrir|conocer)|revisa (el|tu) (movimiento|detalle)|consulta (el|tu) (movimiento|saldo|detalle)|m[aá]s informaci[oó]n|abre la app|ingresa a la app/gi;
       let c = raw.replace(generic, ' ').replace(/\$\s?[0-9,]+(?:\.[0-9]{2})?/g, ' ').replace(/\s+/g, ' ').replace(/^[\s.,;:·|-]+|[\s.,;:·|-]+$/g, '').trim();
       const m = c.match(/^(?:debitamos\s+(?:de tu cuenta\s+)?|se\s+debit[oó]\s+(?:de tu cuenta\s+)?)(?:por\s+(?:tu\s+)?(?:compra|pago)\s+(?:en|a)\s+|por\s+|en\s+|a\s+)(.+)$/i)
@@ -7055,6 +7075,12 @@ clover:`<g fill="#22C55E" stroke="#15803D" stroke-width="3"><circle cx="35" cy="
       const norm = (v) => String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
       const concept = norm(finoraBankCleanConcept(it));
       const hint = norm(it?.categoryHint || '');
+      if (it?.type === 'income' || finoraBankIsRefund(it)) {
+        const incomeCats = (appState.categories || []).filter(c => c.type === 'income');
+        const cat = incomeCats.find(c => /devolucion|reembolso|otros|otro|general|ingreso/.test(norm(c.name)))
+          || incomeCats.find(c => !/nomina|sueldo/.test(norm(c.name))) || incomeCats[0];
+        return cat?.id || '';
+      }
       let wanted = [];
       if (/transporte|viaje/.test(hint) || /\b(uber|uberflex|didi|cabify|indrive|taxi|metro|autobus|gasolina|pemex|shell|estacionamiento|caseta|peaje)\b/.test(concept)) wanted = ['transporte', 'viaje', 'viajes', 'movilidad'];
       else if (/tienda/.test(hint) || /\b(oxxo|seven eleven|7 eleven|tienda|abarrotes)\b/.test(concept)) wanted = ['tienda', 'otros', 'general'];
@@ -7102,6 +7128,23 @@ clover:`<g fill="#22C55E" stroke="#15803D" stroke-width="3"><circle cx="35" cy="
         showToast('Revisa y confirma la transferencia', 'info');
         return;
       }
+      if (finoraBankIsRefund(it)) {
+        const merchant = finoraBankMerchant(it).toLowerCase();
+        const pairSuggestion = finoraBankSuggestions().find(x => x.id !== it.id && x.type === 'expense'
+          && Math.round(Number(x.amount || 0) * 100) === Math.round(Number(it.amount || 0) * 100)
+          && (!merchant || finoraBankCleanConcept(x).toLowerCase().includes(merchant)));
+        const savedExpense = (appState.transactions || []).some(t => t.type === 'expense'
+          && Math.round(Number(t.amount || 0) * 100) === Math.round(Number(it.amount || 0) * 100)
+          && (!merchant || String(t.title || '').toLowerCase().includes(merchant)));
+        if (pairSuggestion && !savedExpense) {
+          // Gasto aún no guardado + devolución = neto cero, sin duplicar.
+          try { window.FinoraNative?.removeBankSuggestion?.(pairSuggestion.id); } catch (_) {}
+          try { window.FinoraNative?.removeBankSuggestion?.(it.id); } catch (_) {}
+          finoraPendingBankSuggestionId = '';
+          showToast('Devolución emparejada con el gasto: neto cero, no se registró nada', 'success');
+          return openNotificationsModal();
+        }
+      }
       const match = finoraBankAccountMatch(it.bank);
       if (!match) {
         // Banco no registrado: sugiere agregarlo primero, con el nombre listo.
@@ -7112,7 +7155,7 @@ clover:`<g fill="#22C55E" stroke="#15803D" stroke-width="3"><circle cx="35" cy="
         return;
       }
       openTransactionModal(null, getTodayStr());
-      setModalTxType(it.type === 'income' ? 'income' : 'expense');
+      setModalTxType((it.type === 'income' || finoraBankIsRefund(it)) ? 'income' : 'expense');
       const title = document.getElementById('tx-title');
       const amount = document.getElementById('tx-amount');
       const account = document.getElementById('tx-account');
@@ -7134,7 +7177,7 @@ clover:`<g fill="#22C55E" stroke="#15803D" stroke-width="3"><circle cx="35" cy="
         }
       }
       if (!modalTxConfirmed) toggleModalTxConfirmed();
-      showToast('Revisa y guarda el movimiento', 'info');
+      showToast(finoraBankIsRefund(it) ? 'Devolución: revisa y guarda el ingreso recibido' : 'Revisa y guarda el movimiento', 'info');
     }
 
     // ---------- Avisos aunque FINORA esté cerrada (Web Push) ----------

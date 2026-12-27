@@ -1,19 +1,19 @@
 {
   "app": "FINORA IA",
-  "version": "2.5.7",
-  "webVersion": "2.5.7",
-  "apkVersion": "2.5.7",
-  "apkVersionCode": 36,
+  "version": "2.5.8",
+  "webVersion": "2.5.8",
+  "apkVersion": "2.5.8",
+  "apkVersionCode": 37,
   "releasedAt": "2026-12-27",
   "notes": [
-    "Corrección de bugs y mejoras de rendimiento."
+    "Corrección de bugs de notificaciones."
   ],
-  "apkUrl": "https://guillermo2gamer.github.io/Finanzas-G2G/FINORA-IA-2.5.7.apk.b64.1",
-  "apkSha256": "2973e86d1c47d188846a302b9f347ac17cad41d7a1a26c69c11582bf3108b090",
+  "apkUrl": "https://guillermo2gamer.github.io/Finanzas-G2G/FINORA-IA-2.5.8.apk.b64.1",
+  "apkSha256": "2289dc67c4859df757bcd931a7a712e645a280fd6aaedca97d22164d285e795c",
   "webUrl": "https://guillermo2gamer.github.io/Finanzas-G2G/",
   "apkParts": [
-    "https://guillermo2gamer.github.io/Finanzas-G2G/FINORA-IA-2.5.7.apk.b64.1",
-    "https://guillermo2gamer.github.io/Finanzas-G2G/FINORA-IA-2.5.7.apk.b64.2",
-    "https://guillermo2gamer.github.io/Finanzas-G2G/FINORA-IA-2.5.7.apk.b64.3"
+    "https://guillermo2gamer.github.io/Finanzas-G2G/FINORA-IA-2.5.8.apk.b64.1",
+    "https://guillermo2gamer.github.io/Finanzas-G2G/FINORA-IA-2.5.8.apk.b64.2",
+    "https://guillermo2gamer.github.io/Finanzas-G2G/FINORA-IA-2.5.8.apk.b64.3"
   ]
 }
