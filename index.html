@@ -708,7 +708,7 @@ clover:`<g fill="#22C55E" stroke="#15803D" stroke-width="3"><circle cx="35" cy="
       else if(now.getMonth()===0&&now.getDate()===1&&!seenYear)plan={mode:'celebration',from:now.getFullYear()-1,to:now.getFullYear()};
       else if(now.getMonth()===11&&now.getDate()>=26)plan={mode:'countdown',target:new Date(now.getFullYear()+1,0,1).getTime(),label:'Cuenta regresiva a Año Nuevo',from:now.getFullYear(),to:now.getFullYear()+1};
       if(params.get('finoraCelebration')==='preview')plan={mode:'celebration',from:2026,to:2027,test:true};
-      if(t>=testTarget){try{if(window.FinoraNative&&FinoraNative.activateNewYearIcon)FinoraNative.activateNewYearIcon();}catch(e){}}
+      try{if(window.FinoraNative){if(t>=Date.UTC(2027,0,1,6,0,0)){if(FinoraNative.activateNewYearIcon)FinoraNative.activateNewYearIcon();}else if(FinoraNative.restoreOldYearIcon)FinoraNative.restoreOldYearIcon();}}catch(e){}
       if(!plan)return;
       el.dataset.newyear=plan.mode;
       el.style.setProperty('--splash-a','#F5C451');el.style.setProperty('--splash-b','#38BDF8');
