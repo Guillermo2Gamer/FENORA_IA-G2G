@@ -6,8 +6,7 @@
   "apkVersionCode": 36,
   "releasedAt": "2026-12-27",
   "notes": [
-    "Lector bancario: concepto con el comercio real, sin frases genéricas ni duplicadas.",
-    "Categoría según comercio: transporte, tienda, comida y más; si no sabe, Otros, no Supermercado."
+    "Corrección de bugs y mejoras de rendimiento."
   ],
   "apkUrl": "https://guillermo2gamer.github.io/Finanzas-G2G/FINORA-IA-2.5.7.apk.b64.1",
   "apkSha256": "2973e86d1c47d188846a302b9f347ac17cad41d7a1a26c69c11582bf3108b090",
