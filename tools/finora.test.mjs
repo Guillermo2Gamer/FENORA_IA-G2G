@@ -386,7 +386,7 @@ test('tutoriales: 7 recorridos, funciones actuales, sin registro rápido', () =>
   const calendar = tuts.find(t => t.id === 'calendar');
   const calendarText = calendar.steps.map(s => `${s.title} ${s.text}`).join(' ');
   assert.doesNotMatch(calendarText, /¿Me alcanza\?/, '¿Me alcanza? no va en Calendario');
-  assert.match(calendarText, /selector.*FINORA|panel.*oscuro|opción azul/i, 'filtros con selector propio');
+  assert.match(calendarText, /selector.*FENORA|panel.*oscuro|opción azul/i, 'filtros con selector propio');
   const summary = tuts.find(t => t.id === 'summary');
   assert.match(summary.steps.map(s => s.text).join(' '), /solo.*Resumen|únicamente.*Resumen/i);
   const categories = tuts.find(t => t.id === 'categories');
@@ -448,7 +448,7 @@ test('lista por semanas: lunes-domingo, totales semana/día, actual abierta', ()
 
 test('iconos locales sin CDN: subconjunto incrustado con fallback', () => {
   assert.doesNotMatch(html, /unpkg\.com\/lucide|cdn\.jsdelivr\.net\/npm\/lucide/);
-  assert.match(html, /FINORA iconos locales/);
+  assert.match(html, /FENORA iconos locales/);
   assert.match(html, /window\.lucide = \{ createIcons:/);
   assert.match(html, /MutationObserver/);
   // Iconos dinamicos de la captura (Lista por semanas) y catalogo
@@ -588,7 +588,7 @@ test('IA: diagnóstico y prompt usan el mes actual, no el seleccionado', () => {
   assert.match(html, /Nunca inventes cuentas ni categorías/);
   assert.match(html, /NO digas que lo guardaste/);
   const allText = w.FINORA_TUTORIALS.flatMap(t => t.steps.map(s => `${s.title} ${s.text}`)).join(' ');
-  for (const topic of ['La estrella abre la IA', 'Pregúntale, corrígela', 'movimientos, transferencias', 'dentro de FINORA']) {
+  for (const topic of ['La estrella abre la IA', 'Pregúntale, corrígela', 'movimientos, transferencias', 'dentro de FENORA']) {
     assert.ok(allText.includes(topic), `tutorial IA sin «${topic}»`);
   }
 });
@@ -655,7 +655,7 @@ test('IA: crear sin límite o sin nombre da error claro, no genérico', () => {
   assert.match(withDays.text, /corte día 3 · pago día 13/);
   assert.doesNotMatch(withDays.text, /no dijiste/);
   const allText = w.FINORA_TUTORIALS.flatMap(t => t.steps.map(s => `${s.title} ${s.text}`)).join(' ');
-  for (const topic of ['La estrella abre la IA', 'Pregúntale, corrígela', 'movimientos, transferencias', 'dentro de FINORA']) {
+  for (const topic of ['La estrella abre la IA', 'Pregúntale, corrígela', 'movimientos, transferencias', 'dentro de FENORA']) {
     assert.ok(allText.includes(topic), `tutorial IA crear sin «${topic}»`);
   }
 });
@@ -718,7 +718,7 @@ test('IA: Gemini 404 en un modelo prueba el siguiente; diagnóstico compacto', a
   assert.match(html, /max-h-\[46vh\]/);
   assert.doesNotMatch(html, /Liquidez actual en débito:/);
   const allText = w.FINORA_TUTORIALS.flatMap(t => t.steps.map(s => `${s.title} ${s.text}`)).join(' ');
-  for (const topic of ['La estrella abre la IA', 'Pregúntale, corrígela', 'movimientos, transferencias', 'dentro de FINORA']) {
+  for (const topic of ['La estrella abre la IA', 'Pregúntale, corrígela', 'movimientos, transferencias', 'dentro de FENORA']) {
     assert.ok(allText.includes(topic), `tutorial IA corrección sin «${topic}»`);
   }
 });
@@ -750,7 +750,7 @@ test('IA: saludos y «¿qué haces?» en local, vista previa pendiente se conser
   assert.equal(bbva.cutDay, 10);
   assert.equal(bbva.payDay, 20);
   const allText = w.FINORA_TUTORIALS.flatMap(t => t.steps.map(s => `${s.title} ${s.text}`)).join(' ');
-  for (const topic of ['La estrella abre la IA', 'Pregúntale, corrígela', 'movimientos, transferencias', 'dentro de FINORA']) {
+  for (const topic of ['La estrella abre la IA', 'Pregúntale, corrígela', 'movimientos, transferencias', 'dentro de FENORA']) {
     assert.ok(allText.includes(topic), `tutorial IA casual sin «${topic}»`);
   }
 });
@@ -1019,7 +1019,7 @@ test('IA30-30 estados «aún no lo recibí»/«no lo he recibido», monto $0 y G
 
 test('IA: presentación corta y respuestas casuales sin ejemplos personales', () => {
   const w = makeWorld();
-  assert.match(html, /Hola, soy FINORA IA\. Puedo registrar movimientos y crear tarjetas, cuentas y categorías\. Antes de guardar te muestro una vista previa para que confirmes\./);
+  assert.match(html, /Hola, soy FENORA IA\. Puedo registrar movimientos y crear tarjetas, cuentas y categorías\. Antes de guardar te muestro una vista previa para que confirmes\./);
   assert.match(html, /placeholder="Escribe tu mensaje\.\.\."/);
   for (const msg of ['Hola', 'Que haces?', 'ayuda', 'Quien eres?', 'que puedes hacer']) {
     const r = w.parseAndCreateLocalAITransaction(msg);
@@ -1289,7 +1289,7 @@ test('offline: SW precachea CDN de arranque y nunca datos de APIs', () => {
   assert.match(sw, /k !== CDN_CACHE_NAME/);
   const w = makeWorld();
   const t = w.FINORA_TUTORIALS.flatMap(x => x.steps.map(s2 => `${s2.title} ${s2.text}`)).join(' ');
-  assert.match(t, /FINORA sin internet/);
+  assert.match(t, /FENORA sin internet/);
   assert.match(t, /funciona sin internet y se sincroniza al volver/);
 });
 
@@ -2188,8 +2188,8 @@ test('Tutoriales cortos y simples: 1-2 frases por paso, sin perder funciones', (
   const steps = w.FINORA_TUTORIALS.flatMap(t => t.steps);
   assert.ok(steps.length >= 85 && steps.length <= 95, 'sin pasos de más');
   const profile = w.FINORA_TUTORIALS.find(t => t.id === 'profile');
-  assert.equal(profile.steps.filter(s2 => s2.title === 'Asistente IA de FINORA').length, 1, 'IA en 1 solo paso');
-  assert.match(profile.steps.find(s2 => s2.title === 'Asistente IA de FINORA').text, /La estrella abre la IA\. Pregúntale, corrígela y pídele movimientos, transferencias/);
+  assert.equal(profile.steps.filter(s2 => s2.title === 'Asistente IA de FENORA').length, 1, 'IA en 1 solo paso');
+  assert.match(profile.steps.find(s2 => s2.title === 'Asistente IA de FENORA').text, /La estrella abre la IA\. Pregúntale, corrígela y pídele movimientos, transferencias/);
   for (const step of steps) {
     const frases = (step.text.match(/[.!?]+(?=\s|$)/g) || []).length;
     assert.ok(frases >= 1 && frases <= 2, `«${step.title}» tiene ${frases} frases: ${step.text}`);
@@ -2267,7 +2267,7 @@ test('Diseño PC automático: menú lateral y columnas sin cambiar Android', () 
   // Tutorial corto de PC
   const w = makeWorld();
   const steps = w.FINORA_TUTORIALS.flatMap(t2 => t2.steps);
-  const pc = steps.find(s2 => s2.title === 'FINORA en PC');
+  const pc = steps.find(s2 => s2.title === 'FENORA en PC');
   assert.ok(pc, 'tutorial PC');
   assert.match(pc.text, /menú a la izquierda y columnas\. En tu celular queda igual\./);
   assert.ok(steps.length >= 85 && steps.length <= 95, 'sin pasos de más');
@@ -2277,7 +2277,7 @@ test('Onboarding: términos con scroll obligatorio, ejemplo y sin cuenta guardan
   // Puerta de términos: texto completo, scroll hasta el final, casilla y aceptación guardada
   assert.match(html, /function openFinoraTermsGate\(next = 'welcome'\)/);
   assert.match(html, /id="finora-terms-scroll" onscroll="finoraTermsScrollCheck\(this\)"/);
-  assert.match(html, /Términos de uso de FINORA IA[\s\S]*Política de privacidad de FINORA IA[\s\S]*Fin del documento/);
+  assert.match(html, /Términos de uso de FENORA IA[\s\S]*Política de privacidad de FENORA IA[\s\S]*Fin del documento/);
   assert.match(html, /id="finora-terms-check" type="checkbox" disabled/);
   assert.match(html, /id="finora-terms-accept" type="button" disabled onclick="finoraAcceptTerms\(\)"/);
   assert.match(html, /el\.scrollTop \+ el\.clientHeight >= el\.scrollHeight - 24/);
@@ -2467,7 +2467,7 @@ T200(145, 'términos no aceptados por defecto', () => { const w = makeWorld(); a
 T200(146, 'términos aceptados con versión y fecha', () => { const w = makeWorld(); w.finoraSaveOnboardingFlags({ termsVersion: '2026-12-21', termsAcceptedAt: 123 }); assert.equal(w.finoraTermsAccepted(), true); });
 T200(147, 'tutorial progress se guarda', () => { const w = makeWorld(); w.finoraSaveTutorialProgress({ calendar: true }); assert.equal(w.finoraTutorialProgress().calendar, true); });
 T200(148, 'deviceId estable entre llamadas', () => { const w = makeWorld(); const a = w.finoraDeviceId(); assert.equal(w.finoraDeviceId(), a); assert.match(a, /^dev-/); });
-T200(149, 'loadLocalState sin datos devuelve fábrica', () => { const w = makeWorld(); assert.equal(w.loadLocalState().profileName, 'FINORA IA'); });
+T200(149, 'loadLocalState sin datos devuelve fábrica', () => { const w = makeWorld(); assert.equal(w.loadLocalState().profileName, 'FENORA IA'); });
 T200(150, 'loadLocalState JSON corrupto no truena', () => { const w = makeWorld(); w.sandbox.__storage.set('finora_ia_state_v1', '{corrupto'); assert.ok(w.loadLocalState().debitAccounts.length >= 1); });
 // 151-175 notificaciones, push, color, correo
 T200(151, 'anticipación válida 1 3 7', () => { const w = makeWorld(); assert.equal(w.normalizeNotificationAdvanceDays(1), 1); assert.equal(w.normalizeNotificationAdvanceDays(7), 7); assert.equal(w.normalizeNotificationAdvanceDays(2), 3); });
@@ -2538,7 +2538,7 @@ test('App Android: oculta lo no soportado y Google entra con login nativo', () =
   assert.match(html, /bank-suggestions-section/);
   assert.match(html, /Detectar gastos de tus bancos/);
   assert.match(html, /registerBankSuggestion/);
-  assert.match(html, /Este banco no está en FINORA todavía/);
+  assert.match(html, /Este banco no está en FENORA todavía/);
   assert.match(html, /Todo se procesa solo en este celular/);
   assert.match(html, /body\.finora-native button\[onclick="promptInstallPWA\(\)"\]/);
   assert.match(html, /\n      finoraOpenCloudInBrowser,/);
@@ -2723,8 +2723,8 @@ test('FINORA 2.1: logo completo sin fondo, dona barrido y versión en Ajustes', 
   assert.match(html, /@keyframes finoraLegendIn/);
   assert.match(html, /@keyframes finoraBarGrow/);
   // Versión hasta abajo en Configuración/Ajustes.
-  assert.match(html, /const FINORA_VERSION = '2\.5\.8';/);
-  assert.match(html, /FINORA IA · Versión \$\{FINORA_VERSION\}/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.9';/);
+  assert.match(html, /FENORA IA · Versión \$\{FINORA_VERSION\}/);
 });
 
 test('Cuentas desplegables: débito comprimida por defecto, TDC abierta', () => {
@@ -2736,7 +2736,7 @@ test('Cuentas desplegables: débito comprimida por defecto, TDC abierta', () => 
   assert.match(html, /\$\{finoraDebitSectionExpanded \? appState\.debitAccounts\.map/);
   assert.match(html, /\$\{!finoraCreditSectionExpanded \? '' : appState\.creditCards\.length === 0/);
   assert.match(html, /toggleFinoraDebitSection,\n      toggleFinoraCreditSection,/);
-  assert.match(html, /const FINORA_VERSION = '2\.5\.8';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.9';/);
 });
 
 
@@ -2767,7 +2767,7 @@ test('FINORA 2.3.1: moneda desplegable y rendimientos integrados en Cuentas', ()
   const msiAt = html.indexOf('${finoraMsiPurchasesHtml()}', overview);
   assert.ok(overview > -1 && yieldAt > overview && yieldAt < msiAt);
   assert.doesNotMatch(html, /finora-yield-card glass-card/);
-  assert.match(html, /const FINORA_VERSION = '2\.5\.8';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.9';/);
 });
 
 test('FINORA 2.3.3: barras se llenan y números incrementan en Resumen, Categorías y Metas', () => {
@@ -2790,7 +2790,7 @@ test('FINORA 2.3.3: barras se llenan y números incrementan en Resumen, Categor�
   assert.match(html, /finoraCountUpHtml\('goalBalance-' \+ g\.id, calc\.currentBalance\)/);
   assert.match(html, /finoraCountUpHtml\('goalPct-' \+ g\.id, calc\.pct, '', 'pct'\)/);
   assert.match(html, /delete finoraCountUpPrev\[k\]/);
-  assert.match(html, /const FINORA_VERSION = '2\.5\.8';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.9';/);
 });
 
 
@@ -2801,7 +2801,7 @@ test('FINORA 2.3.5: sin diálogos nativos, confirmación propia FINORA', () => {
   assert.match(html, /confirmText: 'Sí, guardar', cancelText: 'No, cancelar', danger: true/);
   assert.match(html, /async function saveTransactionForm/);
   assert.match(html, /whitespace-pre-line/);
-  assert.match(html, /const FINORA_VERSION = '2\.5\.8';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.9';/);
 });
 
 test('FINORA 2.3.5: duplicado solo mismo día', () => {
@@ -2842,7 +2842,7 @@ test('FINORA 2.4.0: diseños temáticos por fecha y cumpleaños opcional', () =>
   assert.match(html, /Diseños temáticos/);
   assert.match(html, /previewFinoraSeasonTheme/);
   assert.match(html, /finoraSeasonBurst\(event\.clientX/);
-  assert.match(html, /const FINORA_VERSION = '2\.5\.8';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.9';/);
 });
 
 test('FINORA 2.4.3: splash estética FINORA con dibujos y gorro en el logo', () => {
@@ -2883,9 +2883,9 @@ test('FINORA 2.4.5: sin dato curioso cuando el tema temático está activo', () 
 
 test('FINORA 2.4.6: lector avisa correos bancarios y pide permiso si falta', () => {
   assert.match(html, /correos bancarios/);
-  assert.match(html, /Falta el permiso de notificaciones de FINORA/);
+  assert.match(html, /Falta el permiso de notificaciones de FENORA/);
   assert.match(html, /requestFinoraNotificationPermission/);
-  assert.match(html, /const FINORA_VERSION = '2\.5\.8';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.9';/);
 });
 
 // --- Actualizaciones (2.4.7): comparador, manifiesto y decisión ---
@@ -2952,7 +2952,7 @@ test('actualizaciones: decisión web vs app Android', () => {
 });
 
 test('FINORA 2.4.8: sistema de actualización en Ajustes, banner y tutorial', () => {
-  assert.match(html, /const FINORA_VERSION = '2\.5\.8';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.9';/);
   assert.match(html, /const FINORA_APK_VERSION_CODE = 37;/);
   assert.match(html, /version\.json/);
   assert.match(html, /Buscar actualización/);
@@ -2990,7 +2990,7 @@ test('actualizaciones: partes base64 alineadas decodifican por separado como And
 test('actualizaciones: apkParts con nombre único de la versión (anti-caché mezclada)', () => {
   const manifest = JSON.parse(readFileSync(new URL('../version.json', import.meta.url), 'utf8'));
   assert.equal(manifest.apkParts.length, 3);
-  for (const url of manifest.apkParts) assert.ok(url.includes('FINORA-IA-' + manifest.version + '.apk.b64.'), url);
+  for (const url of manifest.apkParts) assert.ok(url.includes('FENORA-IA-' + manifest.version + '.apk.b64.'), url);
 });
 
 
@@ -3023,7 +3023,7 @@ test('FINORA 2.4.8 regresión: Perfil incluye Fecha de cumpleaños y Ajustes no 
 
 
 test('FINORA 2.5.2: el APK descargado se borra solo después de actualizar', () => {
-  assert.match(html, /const FINORA_VERSION = '2\.5\.8';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.9';/);
   assert.match(html, /const FINORA_APK_VERSION_CODE = 37;/);
   assert.match(html, /setPendingUpdateVersionCode\?\.\(m\.apkVersionCode \|\| 0\)/);
   // Limpieza nativa en ambas rutas (Capacitor y manual), solo el APK de updates
@@ -3170,5 +3170,13 @@ test('FINORA 2.5.8 lector: devolución no es gasto y se empareja', () => {
   }
   const html2 = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   assert.match(html2, /neto cero, no se registró nada/);
-  assert.match(html2, /FINORA_VERSION = '2\.5\.8'/);
+  assert.match(html2, /FINORA_VERSION = '2\.5\.9'/);
+});
+
+test('FENORA 2.5.9: nombre visible nuevo sin cambiar claves ni package', () => {
+  assert.match(html, /<title>FENORA IA/);
+  assert.match(html, /FENORA IA · Versión \$\{FINORA_VERSION\}/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.9';/);
+  assert.match(html, /soporte\.finora\.ia@gmail\.com/);
+  assert.equal((html.match(/(?<![A-Z0-9_-])FINORA(?![A-Z0-9_-])/g) || []).length, 1, 'solo queda FINORA IA como nombre por defecto heredado');
 });

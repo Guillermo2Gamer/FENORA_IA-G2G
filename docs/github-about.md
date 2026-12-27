@@ -1,7 +1,7 @@
-# GitHub About de FINORA (pegar en ⚙️ del repo)
+# GitHub About de FENORA (pegar en ⚙️ del repo)
 
 **Description:**
-FINORA IA — Tu dinero, claro antes de que venza. Finanzas personales con tarjetas, MSI, presupuestos, metas, avisos y temas sorpresa. Web/PWA y Android.
+FENORA IA — Tu dinero, claro antes de que venza. Finanzas personales con tarjetas, MSI, presupuestos, metas, avisos y temas sorpresa. Web/PWA y Android.
 
 **Website:**
 https://guillermo2gamer.github.io/Finanzas-G2G/

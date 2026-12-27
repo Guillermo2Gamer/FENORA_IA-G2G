@@ -1,8 +1,8 @@
-// FINORA IA — Service Worker real (push + caché).
+// FENORA IA — Service Worker real (push + caché).
 // Antes el SW se creaba como Blob en tiempo de ejecución, lo que no permite
 // recibir Web Push ni instalar la PWA de forma fiable.
 const CACHE_NAME = 'finora-ia-cache-v6';
-// Código externo que FINORA necesita para arrancar (estilos, Firebase y
+// Código externo que FENORA necesita para arrancar (estilos, Firebase y
 // fuente). Se guarda en la caché del navegador de este dispositivo en la
 // primera visita con internet, para que después abra sin conexión.
 // Solo estos archivos públicos de código/fuente: nunca datos de Firebase,
@@ -44,7 +44,7 @@ self.addEventListener('install', (e) => {
   // Precarga del cascaron (index trae iconos incrustados): abre offline.
   e.waitUntil(Promise.allSettled([
     caches.open(CACHE_NAME).then((cache) =>
-      Promise.allSettled(['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'privacidad.html', 'terminos.html'].map((u) => cache.add(u)))
+      Promise.allSettled(['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon.svg', 'icon-512.png', 'privacidad.html', 'terminos.html'].map((u) => cache.add(u)))
     ),
     precacheCdn()
   ]).catch(() => {}));
@@ -64,7 +64,7 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   // Manifiesto de actualizaciones y APK: siempre de la red, nunca de caché,
-  // para que FINORA detecte la versión nueva en cuanto se publica.
+  // para que FENORA detecte la versión nueva en cuanto se publica.
   if (url.pathname.endsWith('/version.json') || url.pathname.endsWith('.apk') || url.pathname.includes('.apk.b64')) return;
   // Código/fuente de CDN permitidos: caché primero (arranque sin internet)
   // y actualización en segundo plano cuando sí hay conexión.
@@ -102,17 +102,17 @@ self.addEventListener('fetch', (e) => {
   );
 });
 
-// Web Push: llega aunque FINORA esté cerrada.
+// Web Push: llega aunque FENORA esté cerrada.
 self.addEventListener('push', (e) => {
   let data = {};
   try { data = e.data ? e.data.json() : {}; } catch (_) {
     try { data = { body: e.data ? e.data.text() : '' }; } catch (_) { data = {}; }
   }
-  const title = data.title || 'FINORA IA';
+  const title = data.title || 'FENORA IA';
   const options = {
-    body: data.body || 'Tienes avisos en FINORA.',
-    icon: data.icon || 'icon-192.png',
-    badge: data.badge || 'icon-192.png',
+    body: data.body || 'Tienes avisos en FENORA.',
+    icon: data.icon || 'icon.svg',
+    badge: data.badge || 'icon.svg',
     tag: data.tag || 'finora-push',
     renotify: Boolean(data.renotify),
     data: { url: data.url || './' }

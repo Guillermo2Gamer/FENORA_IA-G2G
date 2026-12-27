@@ -1,14 +1,14 @@
-# Actualizaciones de FINORA
+# Actualizaciones de FENORA
 
-FINORA revisa `version.json` al abrir, al entrar a Ajustes y con el botón
+FENORA revisa `version.json` al abrir, al entrar a Ajustes y con el botón
 **Buscar actualización**. Si hay versión nueva muestra el aviso
 «Actualización disponible» y en Ajustes las novedades.
 
-- **Web:** Actualizar limpia solo las cachés de FINORA (no datos ni sesión),
+- **Web:** Actualizar limpia solo las cachés de FENORA (no datos ni sesión),
   actualiza el service worker y recarga con `?v=<versión>`.
 - **App Android:** Actualizar descarga el APK, verifica su SHA-256 y abre el
   instalador de Android. Android siempre pide confirmar; nunca es silencioso.
-  La primera vez puede pedir permitir que FINORA instale apps.
+  La primera vez puede pedir permitir que FENORA instale apps.
 
 ## Publicar una versión nueva
 
@@ -36,12 +36,12 @@ FINORA revisa `version.json` al abrir, al entrar a Ajustes y con el botón
    «Corrección de toques falsos de pantalla.», «Mejora de interfaz.»,
    «Mejoras de rendimiento.» o una combinación corta de esas ideas.
 4. Publica primero las 3 partes y después index.html, sw.js, version.json.
-   FINORA avisa sola en cuanto el manifiesto nuevo está en línea.
+   FENORA avisa sola en cuanto el manifiesto nuevo está en línea.
 
 Desde 2.4.9 el APK descargado en `cache/updates/FINORA-IA.apk` se borra
-solo al abrir FINORA ya actualizada; si la actualización aún no se instala,
+solo al abrir FENORA ya actualizada; si la actualización aún no se instala,
 se conserva para reintentar sin descargar otra vez.
 
-Desde 2.5.2 el logo exacto blanco/dorado se usa en toda FINORA y el icono
+Desde 2.5.2 el logo exacto blanco/dorado se usa en toda FENORA y el icono
 launcher Android cambia al logo nuevo tras la celebración de Año Nuevo
 (activity-alias, sin perder datos).

@@ -1,39 +1,38 @@
 <div align="center">
 
-<img width="1030" alt="FINORA IA — Inteligencia para tus finanzas" src="https://github.com/user-attachments/assets/3e856a91-59d9-4a3f-8c4c-a90939847f04! 
-" />
+<img width="220" alt="Logo de FENORA IA" src="logo.svg" />
 
-# FINORA IA
+# FENORA IA
 
 **Tu dinero, claro antes de que venza.**
 
 Cuentas y tarjetas · Meses sin intereses · Presupuestos y metas · Avisos a tiempo · Asistente IA opcional · Temas sorpresa
 
-[![Versión 2.5.8](https://img.shields.io/badge/versi%C3%B3n-2.5.8-00c2ff?style=for-the-badge)](https://guillermo2gamer.github.io/Finanzas-G2G/descargar.html)
-[![Abrir FINORA](https://img.shields.io/badge/abrir-FINORA%20web%20%2F%20PWA-7c3aed?style=for-the-badge)](https://guillermo2gamer.github.io/Finanzas-G2G/)
+[![Versión 2.5.9](https://img.shields.io/badge/versi%C3%B3n-2.5.9-00c2ff?style=for-the-badge)](https://guillermo2gamer.github.io/Finanzas-G2G/descargar.html)
+[![Abrir FENORA](https://img.shields.io/badge/abrir-FENORA%20web%20%2F%20PWA-7c3aed?style=for-the-badge)](https://guillermo2gamer.github.io/Finanzas-G2G/)
 [![Descargar APK Android](https://img.shields.io/badge/Android-descargar%20APK-22c55e?style=for-the-badge)](https://guillermo2gamer.github.io/Finanzas-G2G/descargar.html)
 
 [✨ Funciones](#-funciones) · [📱 Android](#-android) · [🚀 Empezar](#-empezar) · [🔒 Privacidad](#-privacidad-y-tus-datos) · [💬 Soporte](#-soporte-y-contribuir)
 
 </div>
 
-FINORA IA es una app de **finanzas personales** hecha en México para ver tu dinero sin enredos: cuánto tienes, cuánto debes, qué vence y si te alcanza hasta tu próxima nómina. Funciona en el navegador como **PWA instalable** y como **app Android (APK)**, con la misma cuenta y los mismos datos en todos tus dispositivos.
+FENORA IA es una app de **finanzas personales** hecha en México para ver tu dinero sin enredos: cuánto tienes, cuánto debes, qué vence y si te alcanza hasta tu próxima nómina. Funciona en el navegador como **PWA instalable** y como **app Android (APK)**, con la misma cuenta y los mismos datos en todos tus dispositivos.
 
-> **F**inanzas · **I**nnovación · **N**uevas **O**portunidades · **R**endimiento · **A**horro · **IA**
+> **F**inanzas · **E**quilibrio · **N**uevas **O**portunidades · **R**endimiento · **A**horro · **IA**
 
 ## 📸 Capturas
 
 <p align="center">
-  <img width="300" alt="Resumen de FINORA con datos de ejemplo" src="docs/screenshots/resumen.svg" />
+  <img width="300" alt="Resumen de FENORA con datos de ejemplo" src="docs/screenshots/resumen.svg" />
 </p>
 
 <p align="center"><em>Resumen: proyección del mes, ¿me alcanza? y balance de un vistazo. (Datos de ejemplo)</em></p>
 
 <table>
   <tr>
-    <td align="center"><img width="260" alt="Calendario de FINORA" src="docs/screenshots/calendario.svg" /></td>
-    <td align="center"><img width="260" alt="Cuentas y tarjetas de FINORA" src="docs/screenshots/cuentas.svg" /></td>
-    <td align="center"><img width="260" alt="Metas de ahorro de FINORA" src="docs/screenshots/metas.svg" /></td>
+    <td align="center"><img width="260" alt="Calendario de FENORA" src="docs/screenshots/calendario.svg" /></td>
+    <td align="center"><img width="260" alt="Cuentas y tarjetas de FENORA" src="docs/screenshots/cuentas.svg" /></td>
+    <td align="center"><img width="260" alt="Metas de ahorro de FENORA" src="docs/screenshots/metas.svg" /></td>
   </tr>
   <tr>
     <td align="center"><em>Tu dinero día por día</em></td>
@@ -46,25 +45,25 @@ FINORA IA es una app de **finanzas personales** hecha en México para ver tu din
 
 ### Tu dinero, claro
 - **Resumen con proyección**: saldo proyectado del mes, ingresos, gastos y balance sin hacer cuentas.
-- **¿Me alcanza?** FINORA te dice cuánto te queda libre hasta tu próxima nómina, ya descontando pagos de tarjetas.
+- **¿Me alcanza?** FENORA te dice cuánto te queda libre hasta tu próxima nómina, ya descontando pagos de tarjetas.
 - **Calendario financiero**: ingresos y gastos día por día, en cuadrícula o lista por semanas, con buscador y filtros.
 - **Recurrentes inteligentes**: nómina, vales, renta y suscripciones se repiten solos, con límite de repeticiones si lo necesitas.
 
 ### Tarjetas y meses sin intereses
 - **Todas tus tarjetas en un lugar**: límite, usado, disponible, corte y fecha de pago.
-- **MSI automáticos**: pones el monto total y el plazo, y FINORA genera las mensualidades según tu corte y pago. Sin cuentas a mano.
+- **MSI automáticos**: pones el monto total y el plazo, y FENORA genera las mensualidades según tu corte y pago. Sin cuentas a mano.
 - **Pagar tarjeta sin doble conteo**: pagar tu tarjeta mueve dinero, no infla tus gastos.
 - **Transferencias entre cuentas** con comisión opcional y su propio historial.
 
 ### Presupuestos, metas y rendimientos
 - **Presupuesto por categoría** con avisos al 80% y al pasarte.
 - **Metas de ahorro** con progreso y abonos.
-- **Rendimientos pasivos**: si tu cuenta genera, FINORA proyecta tu dinero invertido y su compuesto.
+- **Rendimientos pasivos**: si tu cuenta genera, FENORA proyecta tu dinero invertido y su compuesto.
 
 ### Avisos que sí llegan
 - **Notificaciones de vencimientos** antes de que algo venza, incluso con la app cerrada.
-- **Lector bancario (Android)**: cuando tu banco te avisa de un movimiento, FINORA te sugiere registrarlo con un toque. Tú siempre confirmas; nada se guarda solo.
-- **Foto de ticket**: toma una foto y FINORA lee el monto para prellenar el gasto.
+- **Lector bancario (Android)**: cuando tu banco te avisa de un movimiento, FENORA te sugiere registrarlo con un toque. Tú siempre confirmas; nada se guarda solo.
+- **Foto de ticket**: toma una foto y FENORA lee el monto para prellenar el gasto.
 
 ### Asistente IA opcional
 - Registra movimientos **hablando o escribiendo**: “gasté 200 en comida con Mercado Pago”.
@@ -75,7 +74,7 @@ FINORA IA es una app de **finanzas personales** hecha en México para ver tu din
 - **Temas sorpresa por fecha**: Nochebuena, Navidad, Año Nuevo, 14 de febrero, 16 de septiembre, Halloween y tu cumpleaños, con objetos en movimiento detrás del cristal.
 - **Cuenta regresiva de Año Nuevo** y celebración al entrar en el año nuevo: fuegos artificiales, globos y el año subiendo. 🎆
 - Modo claro y oscuro, fondo personalizado, moneda a elegir ($ € ¥ ¢ £) y tutoriales cortos dentro de la app.
-- **Actualizaciones automáticas**: FINORA avisa sola cuando sale una versión nueva.
+- **Actualizaciones automáticas**: FENORA avisa sola cuando sale una versión nueva.
 
 ## 📱 Android
 
@@ -84,20 +83,20 @@ La app Android suma lo que la web no puede: **lector de notificaciones bancarias
 1. Descarga el APK con el botón **Android · descargar APK** de arriba. En iPhone, abre la web en Safari y elige **Compartir → Agregar a pantalla de inicio**.
 2. Ábrelo desde Descargas y confirma la instalación (Android puede pedirte permitir instalar apps la primera vez).
 3. Entra con tu cuenta de Google para ver los mismos datos que en la web.
-4. Las siguientes versiones llegan solas: FINORA avisa, descarga y Android te pide confirmar. El APK descargado se borra solo tras actualizar.
+4. Las siguientes versiones llegan solas: FENORA avisa, descarga y Android te pide confirmar. El APK descargado se borra solo tras actualizar.
 
 <p align="center">
-  <img width="280" alt="Celebración de Año Nuevo en FINORA" src="docs/screenshots/ano-nuevo.svg" />
+  <img width="280" alt="Celebración de Año Nuevo en FENORA" src="docs/screenshots/ano-nuevo.svg" />
 </p>
 
-<p align="center"><em>La primera vez que entras en el año nuevo, FINORA lo celebra contigo.</em></p>
+<p align="center"><em>La primera vez que entras en el año nuevo, FENORA lo celebra contigo.</em></p>
 
 ## 🚀 Empezar
 
-1. Abre FINORA con el botón **Abrir FINORA web / PWA** de arriba; también puedes instalarla en tu pantalla de inicio.
+1. Abre FENORA con el botón **Abrir FENORA web / PWA** de arriba; también puedes instalarla en tu pantalla de inicio.
 2. Elige **probar sin cuenta**, ver los **datos de ejemplo** o **entrar con Google** para sincronizar.
 3. Agrega tu primera cuenta y tu ingreso principal; la guía inicial toma un minuto.
-4. Registra tu primer gasto y deja que FINORA te avise antes de que algo venza.
+4. Registra tu primer gasto y deja que FENORA te avise antes de que algo venza.
 
 | Quiero… | Guía |
 |---|---|
@@ -112,23 +111,23 @@ La app Android suma lo que la web no puede: **lector de notificaciones bancarias
 ## 🔒 Privacidad y tus datos
 
 - **Sin cuenta**, tus datos viven solo en tu dispositivo.
-- **Con Google**, se sincronizan en tu espacio privado en la nube para usar FINORA en varios dispositivos. Nadie más puede leerlos.
+- **Con Google**, se sincronizan en tu espacio privado en la nube para usar FENORA en varios dispositivos. Nadie más puede leerlos.
 - **No vendemos tus datos**, no hay publicidad y nunca te pedimos claves de tu banco.
 - Exporta o importa un respaldo **JSON** cuando quieras, y elimina tu cuenta y tus datos desde la app.
 - Lee la [Política de privacidad](https://guillermo2gamer.github.io/Finanzas-G2G/privacidad.html) y los [Términos](https://guillermo2gamer.github.io/Finanzas-G2G/terminos.html).
 
 ## 💬 Soporte y contribuir
 
-¿Algo falló, tienes una idea o quieres pedir una función? Escríbenos a **soporte.finora.ia@gmail.com** o abre un [issue](https://github.com/Guillermo2Gamer/Finanzas-G2G/issues). Incluye tu versión de FINORA (Ajustes → Actualizaciones) y una captura si puedes.
+¿Algo falló, tienes una idea o quieres pedir una función? Escríbenos a **soporte.finora.ia@gmail.com** o abre un [issue](https://github.com/Guillermo2Gamer/Finanzas-G2G/issues). Incluye tu versión de FENORA (Ajustes → Actualizaciones) y una captura si puedes.
 
 ## 📌 Estado y licencia
 
-FINORA IA está en desarrollo activo (v2.5.8) y se actualiza seguido. Es un **proyecto personal**: el código se comparte para que lo conozcas, todos los derechos reservados por su autor. No es asesoría financiera; FINORA te ayuda a ver tus números claros, las decisiones son tuyas.
+FENORA IA está en desarrollo activo (v2.5.9) y se actualiza seguido. Es un **proyecto personal**: el código se comparte para que lo conozcas, todos los derechos reservados por su autor. No es asesoría financiera; FENORA te ayuda a ver tus números claros, las decisiones son tuyas.
 
 ---
 
 <div align="center">
 
-**FINORA IA** — tu dinero, claro antes de que venza. ✨
+**FENORA IA** — tu dinero, claro antes de que venza. ✨
 
 </div>

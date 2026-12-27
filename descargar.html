@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Descargar FINORA IA para Android</title>
-<meta name="description" content="Descarga directa y verificada del APK oficial de FINORA IA.">
+<title>Descargar FENORA IA para Android</title>
+<meta name="description" content="Descarga directa y verificada del APK oficial de FENORA IA.">
 <style>
 :root{color-scheme:dark;--bg:#050914;--card:rgba(15,23,42,.78);--line:rgba(148,197,255,.22);--text:#f8fafc;--muted:#a8b3c7;--gold:#f5c451;--cyan:#22d3ee;--green:#34d399;--red:#fb7185}
 *{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(900px 600px at 50% -10%,#17315f 0,transparent 60%),radial-gradient(700px 500px at 90% 110%,#3b2a08 0,transparent 55%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
@@ -20,16 +20,16 @@ button{width:100%;margin-top:20px;border:0;border-radius:18px;padding:17px 20px;
 </head>
 <body>
 <main>
-  <img class="logo" src="icon-512.png" alt="Logo FINORA IA">
-  <h1>FINORA <span class="gold">IA</span></h1>
+  <img class="logo" src="icon.svg" alt="Logo FENORA IA">
+  <h1>FENORA <span class="gold">IA</span></h1>
   <div class="version" id="version">Buscando la versión más reciente…</div>
-  <p>Descarga directa del APK oficial para Android. FINORA junta las partes publicadas, verifica su huella SHA-256 y te entrega un solo archivo instalable.</p>
+  <p>Descarga directa del APK oficial para Android. FENORA junta las partes publicadas, verifica su huella SHA-256 y te entrega un solo archivo instalable.</p>
   <button id="download" disabled>Preparando descarga…</button>
   <div class="bar" aria-hidden="true"><div class="fill" id="fill"></div></div>
   <p id="status">Leyendo la versión publicada…</p>
   <ul class="notes" id="notes" hidden></ul>
   <p class="small">Después de descargar, ábrelo desde <b>Descargas</b> y confirma la instalación. Android puede pedirte permitir instalar apps la primera vez.</p>
-  <p class="small"><a href="./">Abrir FINORA web</a> · <a href="https://github.com/Guillermo2Gamer/Finanzas-G2G/releases">Ver Releases en GitHub</a></p>
+  <p class="small"><a href="./">Abrir FENORA web</a> · <a href="https://github.com/Guillermo2Gamer/Finanzas-G2G/releases">Ver Releases en GitHub</a></p>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -88,7 +88,7 @@ async function downloadApk(){
     const blob=new Blob([apk],{type:'application/vnd.android.package-archive'});
     const url=URL.createObjectURL(blob);
     const a=document.createElement('a');
-    a.href=url; a.download=`FINORA-IA-${version}.apk`; document.body.appendChild(a); a.click(); a.remove();
+    a.href=url; a.download=`FENORA-IA-${version}.apk`; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),60000);
     setProgress(100,`✅ APK v${version} descargado${hash?' y verificado':''}. Ábrelo desde Descargas para instalarlo.`);
     $('status').className='ok';
