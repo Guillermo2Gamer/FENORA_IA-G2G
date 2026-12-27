@@ -100,7 +100,7 @@ const FUNCTIONS = [
   'finoraAffordExpenseAmount', 'applyConfirmedFinancialDelta',
   'normalizeCategoryBudgets', 'finoraCategoryBudget', 'finoraCategorySpent',
   'finoraBudgetStatus', 'finoraFiltersActive', 'finoraTxMatchesFilters',
-  'finoraFiltersHtml', 'finoraDuplicateGroups', 'finoraFindDuplicateCandidates',
+  'finoraFiltersHtml', 'finoraTxTimestamp', 'finoraSimilarExpense', 'finoraDuplicateGroups', 'finoraFindDuplicateCandidates',
   'renderCustomDropdown', 'finoraPreserveLocalUi', 'finoraCloudStatePayload',
   'finoraSafeDate','finoraIsRealOccurrence','finoraFirstOccurrenceOnOrAfter','saveTransactionForm', 'signInWithGoogle', 'finoraParseTicketResponse', 'finoraConfirmedDates',
   'finoraWeekIndex', 'finoraDefaultOpenWeek', 'toggleFinoraWeek', 'finoraListRowHtml', 'finoraWeeksListHtml',
@@ -315,16 +315,16 @@ test('presupuesto: gastado, % y niveles 80/100', () => {
 });
 
 // --- Duplicados ---
-test('duplicados: grupo y candidatos solo mismo día', () => {
+test('duplicados: grupo y candidatos dentro de 3 horas', () => {
   const w = makeWorld();
   w.appState.transactions = [1, 2, 3].map(i => ({
     id: 'v' + i, type: 'expense', title: 'Vending', amount: 16, categoryId: 'comida',
-    accountType: 'debit', accountId: 'mp', date: '2026-12-21', frequency: 'once', confirmed: true,
+    accountType: 'debit', accountId: 'mp', date: '2026-12-21', frequency: 'once', confirmed: true, createdAt: new Date(2026,11,21,10,i*30).getTime(),
   }));
   const groups = w.finoraDuplicateGroups(2026, 11);
   assert.equal(groups.length, 1); assert.equal(groups[0].length, 3);
   const cand = w.finoraFindDuplicateCandidates(
-    { type: 'expense', title: 'Vending', amount: 16, accountType: 'debit', accountId: 'mp', date: '2026-12-21' }, null);
+    { type: 'expense', title: 'Vending', amount: 16, accountType: 'debit', accountId: 'mp', date: '2026-12-21', createdAt: new Date(2026,11,21,11,0).getTime() }, null);
   assert.ok(cand.length >= 1);
   const otroDia = w.finoraFindDuplicateCandidates(
     { type: 'expense', title: 'Vending', amount: 16, accountType: 'debit', accountId: 'mp', date: '2026-12-22' }, null);
@@ -2077,7 +2077,7 @@ test('AUD100-88 filtro monto mínimo y máximo', () => { const w = makeWorld();
   Object.assign(w.sandbox.finoraTxFilters, { min: '200', max: '' });
   assert.equal(w.finoraTxMatchesFilters(occ, ''), false); });
 test('AUD100-89 duplicado mismo monto y día se detecta', () => { const w = makeWorld();
-  w.appState.transactions = [A100(w, { id: 'a', title: 'Vending', amount: 16 })];
+  w.appState.transactions = [A100(w, { id: 'a', title: 'Vending', amount: 16, createdAt: new Date(2026,11,22,0,30).getTime() })];
   const cand = w.finoraFindDuplicateCandidates({ title: 'Vending', amount: 16, type: 'expense', accountType: 'debit', accountId: 'mp', date: '2026-12-22' });
   assert.ok(cand.length >= 1); });
 test('AUD100-90 ticket parser monto con miles', () => { const w = makeWorld();
@@ -2406,7 +2406,7 @@ T200(86, 'filtros activos detecta búsqueda de monto', () => { const w = makeWor
 T200(87, 'filtro por cuenta débito', () => { const w = makeWorld(); w.sandbox.finoraTxFilters={account:'debit:mp',category:'',min:'',max:'',month:''}; assert.equal(w.finoraTxMatchesFilters(tx200({}), ''), true); w.sandbox.finoraTxFilters.account='debit:efe'; assert.equal(w.finoraTxMatchesFilters(tx200({}), ''), false); });
 T200(88, 'filtro monto min max invertidos se corrigen', () => { const w = makeWorld(); w.sandbox.finoraTxFilters={account:'',category:'',min:'200',max:'50',month:''}; assert.equal(w.finoraTxMatchesFilters(tx200({ amount: 100 }), ''), true); });
 T200(89, 'filtro mes exacto', () => { const w = makeWorld(); w.sandbox.finoraTxFilters={account:'',category:'',min:'',max:'',month:'2027-01'}; assert.equal(w.finoraTxMatchesFilters(tx200({ date: '2027-01-15' }), ''), true); w.sandbox.finoraTxFilters.month='2027-02'; assert.equal(w.finoraTxMatchesFilters(tx200({ date: '2027-01-15', occurrenceDate: '2027-01-15' }), ''), false); });
-T200(90, 'duplicados mismo monto cuenta y día', () => { const w = makeWorld(); w.appState.transactions = [tx200({ id: 'a', amount: 16, date: '2026-12-21' }), tx200({ id: 'b', amount: 16, date: '2026-12-21' }), tx200({ id: 'c', amount: 16, date: '2026-12-21' })]; const g = w.finoraDuplicateGroups(); assert.ok(JSON.stringify(g).includes('16')); });
+T200(90, 'duplicados mismo monto cuenta y día', () => { const w = makeWorld(); w.appState.transactions = [tx200({ id: 'a', amount: 16, date: '2026-12-21', createdAt: new Date(2026,11,21,10,0).getTime() }), tx200({ id: 'b', amount: 16, date: '2026-12-21', createdAt: new Date(2026,11,21,11,0).getTime() }), tx200({ id: 'c', amount: 16, date: '2026-12-21', createdAt: new Date(2026,11,21,12,0).getTime() })]; const g = w.finoraDuplicateGroups(); assert.ok(JSON.stringify(g).includes('16')); });
 T200(91, 'sin duplicados montos distintos', () => { const w = makeWorld(); w.appState.transactions = [tx200({ id: 'a', amount: 16, date: '2026-12-21' }), tx200({ id: 'b', amount: 17, date: '2026-12-21' })]; assert.equal(w.finoraDuplicateGroups().length, 0); });
 T200(92, 'split válido suma exacta centavos', () => { const w = makeWorld(); const p = w.finoraValidSplits({ type: 'expense', amount: 100.01, splits: [{ accountType: 'debit', accountId: 'mp', amount: 60.01 }, { accountType: 'credit', accountId: 'nu', amount: 40 }] }); assert.ok(p); });
 T200(93, 'split un centavo de más inválido', () => { const w = makeWorld(); assert.equal(w.finoraValidSplits({ type: 'expense', amount: 100, splits: [{ accountType: 'debit', accountId: 'mp', amount: 60.01 }, { accountType: 'credit', accountId: 'nu', amount: 40 }] }), null); });
@@ -2431,7 +2431,7 @@ T200(110, 'IA fecha hoy explícita', () => { const w = makeWorld(); const r = w.
 T200(111, 'IA fecha mañana', () => { const w = makeWorld(); const r = w.extractDateFromClause('gasto de mañana 100'); assert.ok(JSON.stringify(r).includes('2026-12-23')); });
 T200(112, 'IA dos cláusulas se separan', () => { const w = makeWorld(); assert.ok(w.splitPromptIntoClauses('gasto de 100 en comida y gasto de 50 en transporte').length >= 2); });
 T200(113, 'IA crear tarjeta parsea límite y usado', () => { const w = makeWorld(); const a = w.finoraAIParseCreateEntity('crea una tarjeta de crédito BBVA con límite 2000 y gastado 125'); assert.ok(JSON.stringify(a).includes('2000')); });
-T200(114, 'IA duplicado candidato mismo monto fecha', () => { const w = makeWorld(); w.appState.transactions = [tx200({ amount: 100, date: '2026-12-22' })]; const d = w.finoraAIDuplicateCandidates({ title: 'X', amount: 100, date: '2026-12-22', accountType: 'debit', accountId: 'mp', type: 'expense' }); assert.ok(d.length >= 1); });
+T200(114, 'IA duplicado candidato mismo monto fecha', () => { const w = makeWorld(); w.appState.transactions = [tx200({ amount: 100, date: '2026-12-22', createdAt: new Date(2026,11,22,0,30).getTime() })]; const d = w.finoraAIDuplicateCandidates({ title: 'X', amount: 100, date: '2026-12-22', accountType: 'debit', accountId: 'mp', type: 'expense' }); assert.ok(d.length >= 1); });
 T200(115, 'ticket monto europeo 1.250,50', () => { const w = makeWorld(); const r = w.finoraParseTicketResponse('{"concepto":"Súper","monto":"1.250,50","fecha":"2026-12-20","categoria":"Comida"}'); assert.ok(Math.abs((r.amount ?? r.monto) - 1250.5) < 0.01); });
 T200(116, 'ticket fecha imposible se descarta', () => { const w = makeWorld(); const r = w.finoraParseTicketResponse('{"concepto":"X","monto":100,"fecha":"2027-02-31"}'); assert.ok(!r || !String(r.date || r.fecha || '').includes('02-31')); });
 T200(117, 'ticket basura no truena', () => { const w = makeWorld(); assert.ok(w.finoraParseTicketResponse('no json') === null || typeof w.finoraParseTicketResponse('no json') === 'object'); });
@@ -2723,7 +2723,7 @@ test('FINORA 2.1: logo completo sin fondo, dona barrido y versión en Ajustes', 
   assert.match(html, /@keyframes finoraLegendIn/);
   assert.match(html, /@keyframes finoraBarGrow/);
   // Versión hasta abajo en Configuración/Ajustes.
-  assert.match(html, /const FINORA_VERSION = '2\.5\.10';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.11';/);
   assert.match(html, /FENORA IA · Versión \$\{FINORA_VERSION\}/);
 });
 
@@ -2736,7 +2736,7 @@ test('Cuentas desplegables: débito comprimida por defecto, TDC abierta', () => 
   assert.match(html, /\$\{finoraDebitSectionExpanded \? appState\.debitAccounts\.map/);
   assert.match(html, /\$\{!finoraCreditSectionExpanded \? '' : appState\.creditCards\.length === 0/);
   assert.match(html, /toggleFinoraDebitSection,\n      toggleFinoraCreditSection,/);
-  assert.match(html, /const FINORA_VERSION = '2\.5\.10';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.11';/);
 });
 
 
@@ -2767,7 +2767,7 @@ test('FINORA 2.3.1: moneda desplegable y rendimientos integrados en Cuentas', ()
   const msiAt = html.indexOf('${finoraMsiPurchasesHtml()}', overview);
   assert.ok(overview > -1 && yieldAt > overview && yieldAt < msiAt);
   assert.doesNotMatch(html, /finora-yield-card glass-card/);
-  assert.match(html, /const FINORA_VERSION = '2\.5\.10';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.11';/);
 });
 
 test('FINORA 2.3.3: barras se llenan y números incrementan en Resumen, Categorías y Metas', () => {
@@ -2790,7 +2790,7 @@ test('FINORA 2.3.3: barras se llenan y números incrementan en Resumen, Categor�
   assert.match(html, /finoraCountUpHtml\('goalBalance-' \+ g\.id, calc\.currentBalance\)/);
   assert.match(html, /finoraCountUpHtml\('goalPct-' \+ g\.id, calc\.pct, '', 'pct'\)/);
   assert.match(html, /delete finoraCountUpPrev\[k\]/);
-  assert.match(html, /const FINORA_VERSION = '2\.5\.10';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.11';/);
 });
 
 
@@ -2801,11 +2801,11 @@ test('FINORA 2.3.5: sin diálogos nativos, confirmación propia FINORA', () => {
   assert.match(html, /confirmText: 'Sí, guardar', cancelText: 'No, cancelar', danger: true/);
   assert.match(html, /async function saveTransactionForm/);
   assert.match(html, /whitespace-pre-line/);
-  assert.match(html, /const FINORA_VERSION = '2\.5\.10';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.11';/);
 });
 
 test('FINORA 2.3.5: duplicado solo mismo día', () => {
-  assert.match(html, /if \(diff !== 0\) return; \/\/ duplicado solo el mismo día/);
+  assert.match(html, /3 \* 60 \* 60 \* 1000/);
   assert.doesNotMatch(html, /if \(diff > 3\) return;/);
 });
 
@@ -2842,7 +2842,7 @@ test('FINORA 2.4.0: diseños temáticos por fecha y cumpleaños opcional', () =>
   assert.match(html, /Diseños temáticos/);
   assert.match(html, /previewFinoraSeasonTheme/);
   assert.match(html, /finoraSeasonBurst\(event\.clientX/);
-  assert.match(html, /const FINORA_VERSION = '2\.5\.10';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.11';/);
 });
 
 test('FINORA 2.4.3: splash estética FINORA con dibujos y gorro en el logo', () => {
@@ -2885,7 +2885,7 @@ test('FINORA 2.4.6: lector avisa correos bancarios y pide permiso si falta', () 
   assert.match(html, /correos bancarios/);
   assert.match(html, /Falta el permiso de notificaciones de FENORA/);
   assert.match(html, /requestFinoraNotificationPermission/);
-  assert.match(html, /const FINORA_VERSION = '2\.5\.10';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.11';/);
 });
 
 // --- Actualizaciones (2.4.7): comparador, manifiesto y decisión ---
@@ -2952,7 +2952,7 @@ test('actualizaciones: decisión web vs app Android', () => {
 });
 
 test('FINORA 2.4.8: sistema de actualización en Ajustes, banner y tutorial', () => {
-  assert.match(html, /const FINORA_VERSION = '2\.5\.10';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.11';/);
   assert.match(html, /const FINORA_APK_VERSION_CODE = 39;/);
   assert.match(html, /version\.json/);
   assert.match(html, /Buscar actualización/);
@@ -3023,7 +3023,7 @@ test('FINORA 2.4.8 regresión: Perfil incluye Fecha de cumpleaños y Ajustes no 
 
 
 test('FINORA 2.5.2: el APK descargado se borra solo después de actualizar', () => {
-  assert.match(html, /const FINORA_VERSION = '2\.5\.10';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.11';/);
   assert.match(html, /const FINORA_APK_VERSION_CODE = 39;/);
   assert.match(html, /setPendingUpdateVersionCode\?\.\(m\.apkVersionCode \|\| 0\)/);
   // Limpieza nativa en ambas rutas (Capacitor y manual), solo el APK de updates
@@ -3170,24 +3170,50 @@ test('FINORA 2.5.8 lector: devolución no es gasto y se empareja', () => {
   }
   const html2 = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   assert.match(html2, /neto cero, no se registró nada/);
-  assert.match(html2, /FINORA_VERSION = '2\.5\.10'/);
+  assert.match(html2, /FINORA_VERSION = '2\.5\.11'/);
 });
 
 test('FENORA 2.5.10: nombre visible nuevo sin cambiar claves ni package', () => {
   assert.match(html, /<title>FENORA IA/);
   assert.match(html, /FENORA IA · Versión \$\{FINORA_VERSION\}/);
-  assert.match(html, /const FINORA_VERSION = '2\.5\.10';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.11';/);
   assert.match(html, /soporte\.finora\.ia@gmail\.com/);
   assert.equal((html.match(/(?<![A-Z0-9_-])FINORA(?![A-Z0-9_-])/g) || []).length, 1, 'solo queda FINORA IA como nombre por defecto heredado');
 });
 
 test('FENORA 2.5.10: canal de actualización tras renombre del repo', () => {
-  assert.match(html, /const FINORA_VERSION = '2\.5\.10';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.11';/);
   assert.match(html, /FINORA_UPDATE_MANIFEST_URL = 'https:\/\/guillermo2gamer\.github\.io\/FENORA_IA-G2G\/version\.json'/);
   assert.match(html, /FINORA_UPDATE_APK_PREFIX = 'https:\/\/guillermo2gamer\.github\.io\/FENORA_IA-G2G\/'/);
   assert.ok(!html.includes('guillermo2gamer.github.io/Finanzas-G2G'));
   const manifest = JSON.parse(readFileSync(new URL('../version.json', import.meta.url), 'utf8'));
-  assert.equal(manifest.version, '2.5.10');
-  assert.equal(manifest.apkVersionCode, 39);
+  assert.equal(manifest.version, '2.5.11');
+  assert.equal(manifest.apkVersionCode, 40);
   for (const url of manifest.apkParts) assert.ok(url.startsWith('https://guillermo2gamer.github.io/FENORA_IA-G2G/'), url);
+});
+
+test('FENORA 2.5.11: selector Mes Activo compacto', () => {
+  assert.match(html, /finora-summary-period glass-card rounded-3xl p-3\.5">/);
+  assert.match(html, /subSelectorHtml \? `<div class="finora-summary-subselector mt-2\.5">/);
+});
+
+test('FENORA 2.5.11: aviso duplicados se puede descartar sin borrar movimientos', () => {
+  assert.match(html, /dismissedDuplicateKeys/);
+  assert.match(html, /function dismissFinoraDuplicate/);
+  assert.match(html, /aria-label="Descartar aviso de duplicados"/);
+  assert.match(html, /finoraVisibleDuplicateGroups/);
+});
+
+test('FENORA 2.5.11: duplicado solo dentro de 3 horas, similar sí, sin hora no', () => {
+  const w = makeWorld();
+  const base = { type: 'expense', title: 'Vending', amount: 16, categoryId: 'comida', accountType: 'debit', accountId: 'mp', date: '2026-12-21', frequency: 'once', confirmed: true };
+  w.appState.transactions = [
+    { ...base, id: 'a', createdAt: new Date(2026,11,21,10,0).getTime() },
+    { ...base, id: 'b', title: 'Vending Machine', accountId: 'efe', createdAt: new Date(2026,11,21,12,30).getTime() },
+  ];
+  assert.equal(w.finoraDuplicateGroups(2026, 11).length, 1, 'similar dentro de 3h');
+  w.appState.transactions[1].createdAt = new Date(2026,11,21,13,1).getTime();
+  assert.equal(w.finoraDuplicateGroups(2026, 11).length, 0, 'después de 3h no');
+  delete w.appState.transactions[0].createdAt; delete w.appState.transactions[1].createdAt;
+  assert.equal(w.finoraDuplicateGroups(2026, 11).length, 0, 'sin hora confiable no');
 });

@@ -1,19 +1,19 @@
 {
   "app": "FENORA IA",
-  "version": "2.5.10",
-  "webVersion": "2.5.10",
-  "apkVersion": "2.5.10",
-  "apkVersionCode": 39,
+  "version": "2.5.11",
+  "webVersion": "2.5.11",
+  "apkVersion": "2.5.11",
+  "apkVersionCode": 40,
   "releasedAt": "2026-12-27",
   "notes": [
-    "Mejora de actualizaciones."
+    "Corrección de bugs y mejora de interfaz."
   ],
-  "apkUrl": "https://guillermo2gamer.github.io/FENORA_IA-G2G/FENORA-IA-2.5.10.apk.b64.1",
-  "apkSha256": "5f4071953aa29eb9827e2da31dda69d29c1046d48f4b63cacee929cdade3d5d0",
+  "apkUrl": "https://guillermo2gamer.github.io/FENORA_IA-G2G/FENORA-IA-2.5.11.apk.b64.1",
+  "apkSha256": "c49f6c68aa946ebb891ac4cea6d2bcf5e21b0b0557943631ee9eac73eff0084c",
   "webUrl": "https://guillermo2gamer.github.io/FENORA_IA-G2G/",
   "apkParts": [
-    "https://guillermo2gamer.github.io/FENORA_IA-G2G/FENORA-IA-2.5.10.apk.b64.1",
-    "https://guillermo2gamer.github.io/FENORA_IA-G2G/FENORA-IA-2.5.10.apk.b64.2",
-    "https://guillermo2gamer.github.io/FENORA_IA-G2G/FENORA-IA-2.5.10.apk.b64.3"
+    "https://guillermo2gamer.github.io/FENORA_IA-G2G/FENORA-IA-2.5.11.apk.b64.1",
+    "https://guillermo2gamer.github.io/FENORA_IA-G2G/FENORA-IA-2.5.11.apk.b64.2",
+    "https://guillermo2gamer.github.io/FENORA_IA-G2G/FENORA-IA-2.5.11.apk.b64.3"
   ]
 }

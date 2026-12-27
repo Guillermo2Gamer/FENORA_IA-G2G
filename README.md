@@ -8,7 +8,7 @@
 
 Cuentas y tarjetas · Meses sin intereses · Presupuestos y metas · Avisos a tiempo · Asistente IA opcional · Temas sorpresa
 
-[![Versión 2.5.10](https://img.shields.io/badge/versi%C3%B3n-2.5.9-00c2ff?style=for-the-badge)](https://guillermo2gamer.github.io/FENORA_IA-G2G/descargar.html)
+[![Versión 2.5.11](https://img.shields.io/badge/versi%C3%B3n-2.5.11-00c2ff?style=for-the-badge)](https://guillermo2gamer.github.io/FENORA_IA-G2G/descargar.html)
 [![Abrir FENORA](https://img.shields.io/badge/abrir-FENORA%20web%20%2F%20PWA-7c3aed?style=for-the-badge)](https://guillermo2gamer.github.io/FENORA_IA-G2G/)
 [![Descargar APK Android](https://img.shields.io/badge/Android-descargar%20APK-22c55e?style=for-the-badge)](https://guillermo2gamer.github.io/FENORA_IA-G2G/descargar.html)
 
@@ -122,7 +122,7 @@ La app Android suma lo que la web no puede: **lector de notificaciones bancarias
 
 ## 📌 Estado y licencia
 
-FENORA IA está en desarrollo activo (v2.5.10) y se actualiza seguido. Es un **proyecto personal**: el código se comparte para que lo conozcas, todos los derechos reservados por su autor. No es asesoría financiera; FENORA te ayuda a ver tus números claros, las decisiones son tuyas.
+FENORA IA está en desarrollo activo (v2.5.11) y se actualiza seguido. Es un **proyecto personal**: el código se comparte para que lo conozcas, todos los derechos reservados por su autor. No es asesoría financiera; FENORA te ayuda a ver tus números claros, las decisiones son tuyas.
 
 ---
 
