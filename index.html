@@ -688,7 +688,7 @@ clover:`<g fill="#22C55E" stroke="#15803D" stroke-width="3"><circle cx="35" cy="
   </script>
   <script>
   /* Año Nuevo en splash: cuenta regresiva 26-31 dic, celebración una vez
-     el 1 de enero y prueba 2026-12-26 08:40 America/Mexico_City. */
+     el 1 de enero y prueba 2026-12-26 23:24 America/Mexico_City. */
   (function(){
     try{
       var el=document.getElementById('finora-splash');if(!el)return;
@@ -699,12 +699,12 @@ clover:`<g fill="#22C55E" stroke="#15803D" stroke-width="3"><circle cx="35" cy="
       var preview=params.get('finoraNow')||'';
       if(preview){var pd=new Date(preview);if(!isNaN(pd))now=pd;}
       var seenTest=false,seenYear=false;
-      try{seenTest=localStorage.getItem('finora_newyear_test_2026_0840_seen')==='1';
+      try{seenTest=localStorage.getItem('finora_newyear_test_2026_2324_seen')==='1';
           seenYear=localStorage.getItem('finora_newyear_seen_'+now.getFullYear())==='1';}catch(e){}
       if(params.get('finoraCelebration')==='preview'){seenTest=false;seenYear=false;}
-      var testTarget=Date.UTC(2026,11,26,14,40,0),t=now.getTime(),plan=null;
-      if(t>=Date.UTC(2026,11,26,6,0,0)&&t<testTarget)plan={mode:'countdown',target:testTarget,label:'Prueba de Año Nuevo · 8:40 a.m.',from:2026,to:2027,test:true};
-      else if(t>=testTarget&&t<Date.UTC(2026,11,27,6,0,0)&&!seenTest)plan={mode:'celebration',from:2026,to:2027,test:true};
+      var testTarget=Date.UTC(2026,11,27,5,24,0),t=now.getTime(),plan=null;
+      if(t>=Date.UTC(2026,11,27,0,0,0)&&t<testTarget)plan={mode:'countdown',target:testTarget,label:'Prueba de Año Nuevo · 11:24 p.m.',from:2026,to:2027,test:true};
+      else if(t>=testTarget&&t<Date.UTC(2026,11,27,18,0,0)&&!seenTest)plan={mode:'celebration',from:2026,to:2027,test:true};
       else if(now.getMonth()===0&&now.getDate()===1&&!seenYear)plan={mode:'celebration',from:now.getFullYear()-1,to:now.getFullYear()};
       else if(now.getMonth()===11&&now.getDate()>=26)plan={mode:'countdown',target:new Date(now.getFullYear()+1,0,1).getTime(),label:'Cuenta regresiva a Año Nuevo',from:now.getFullYear(),to:now.getFullYear()+1};
       if(params.get('finoraCelebration')==='preview')plan={mode:'celebration',from:2026,to:2027,test:true};
@@ -734,16 +734,13 @@ clover:`<g fill="#22C55E" stroke="#15803D" stroke-width="3"><circle cx="35" cy="
           var d=Math.floor(total/86400),h=Math.floor(total%86400/3600),m=Math.floor(total%3600/60),sec=total%60;
           var pad=function(n){return String(n).padStart(2,'0');};
           out.textContent=d>0?d+'d '+pad(h)+':'+pad(m)+':'+pad(sec):pad(h)+':'+pad(m)+':'+pad(sec);
-          if(ms>0&&document.body.contains(el))setTimeout(tick,250);else if(plan.test!==false&&plan.label.indexOf('Prueba')===0){try{if(!sessionStorage.getItem('finora_newyear_0840_reload')){sessionStorage.setItem('finora_newyear_0840_reload','1');location.reload();}}catch(e){location.reload();}}
+          if(ms>0&&document.body.contains(el))setTimeout(tick,250);else if(plan.test!==false&&plan.label.indexOf('Prueba')===0){try{if(!sessionStorage.getItem('finora_newyear_2324_reload')){sessionStorage.setItem('finora_newyear_2324_reload','1');location.reload();}}catch(e){location.reload();}}
         }tick();
         return;
       }
       // Celebración exclusiva, una sola vez por prueba/año en este dispositivo.
       el.dataset.celebration='1';el.dataset.splashTheme='anonuevo';
-      try{
-        if(plan.test)localStorage.setItem('finora_newyear_test_2026_0840_seen','1');
-        else localStorage.setItem('finora_newyear_seen_'+plan.to,'1');
-      }catch(e){}
+      el.dataset.celebrationSeenKey=plan.test?'finora_newyear_test_2026_2324_seen':('finora_newyear_seen_'+plan.to);
       var art=document.createElement('div');art.className='finora-splash-art';art.setAttribute('aria-hidden','true');
       var cols=['#F5C451','#38BDF8','#EC4899','#22C55E','#A855F7'],html=fireworks();
       [[1,'#F9A8D4','#DB2777','#BE185D',0],[13,'#7DD3FC','#2563EB','#1D4ED8',.55],[26,'#FDE68A','#D97706','#B45309',1.05],[64,'#86EFAC','#16A34A','#166534',.8],[76,'#C4B5FD','#7C3AED','#5B21B6',.3],[88,'#FDA4AF','#E11D48','#9F1239',1.25]].forEach(function(b){
@@ -847,7 +844,7 @@ clover:`<g fill="#22C55E" stroke="#15803D" stroke-width="3"><circle cx="35" cy="
     }catch(e){}
   })();
   </script>
-  <script>(function(){var e=document.getElementById('finora-splash');if(!e)return;var done=false;function hide(){if(done)return;done=true;e.classList.add('finora-splash-hide');setTimeout(function(){e.remove()},550);}setTimeout(hide,e.dataset.celebration?6800:2600);e.addEventListener('pointerdown',function(ev){if(ev.target.closest&&ev.target.closest('.finora-splash-logo'))return;hide();});})();</script>
+  <script>(function(){var e=document.getElementById('finora-splash');if(!e)return;var done=false;function mark(){try{if(e.dataset.celebrationSeenKey)localStorage.setItem(e.dataset.celebrationSeenKey,'1');}catch(x){}}function hide(){if(done)return;done=true;mark();e.classList.add('finora-splash-hide');setTimeout(function(){e.remove()},550);}window.__finoraSplashCelebrationActive=!!e.dataset.celebration;setTimeout(hide,e.dataset.celebration?6800:2600);e.addEventListener('pointerdown',function(ev){if(e.dataset.celebration){if(ev.target.closest&&ev.target.closest('.finora-splash-skip'))hide();return;}if(ev.target.closest&&ev.target.closest('.finora-splash-logo'))return;hide();});})();</script>
 
   <!-- Capa 1: fondo personalizado del usuario -->
   <div id="custom-bg-layer" class="fixed inset-0 -z-10 bg-cover bg-center opacity-60 pointer-events-none hidden"></div>
@@ -3180,13 +3177,13 @@ clover:`<g fill="#22C55E" stroke="#15803D" stroke-width="3"><circle cx="35" cy="
       return '';
     }
     // Año Nuevo: cuenta regresiva 26-31 dic, celebración una vez el 1 ene
-    // y prueba especial 2026-12-26 08:40 America/Mexico_City (14:40Z).
+    // y prueba especial 2026-12-26 23:24 America/Mexico_City (05:24Z 27-dic).
     function finoraNewYearPlan(now = new Date(), seenTest = false, seenYear = false) {
-      const testTarget = Date.UTC(2026, 11, 26, 14, 40, 0);
-      const testDayStart = Date.UTC(2026, 11, 26, 6, 0, 0);
-      const testDayEnd = Date.UTC(2026, 11, 27, 6, 0, 0);
+      const testTarget = Date.UTC(2026, 11, 27, 5, 24, 0);
+      const testDayStart = Date.UTC(2026, 11, 27, 0, 0, 0);
+      const testDayEnd = Date.UTC(2026, 11, 27, 18, 0, 0);
       const t = now.getTime();
-      if (t >= testDayStart && t < testTarget) return { mode: 'countdown', target: testTarget, label: 'Prueba de Año Nuevo · 8:40 a.m.', fromYear: 2026, toYear: 2027 };
+      if (t >= testDayStart && t < testTarget) return { mode: 'countdown', target: testTarget, label: 'Prueba de Año Nuevo · 11:24 p.m.', fromYear: 2026, toYear: 2027 };
       if (t >= testTarget && t < testDayEnd && !seenTest) return { mode: 'celebration', target: testTarget, fromYear: 2026, toYear: 2027, test: true };
       const md = String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
       if (now.getMonth() === 0 && now.getDate() === 1 && !seenYear) {
@@ -3605,8 +3602,8 @@ clover:`<g fill="#22C55E" stroke="#15803D" stroke-width="3"><circle cx="35" cy="
 
     // Dinero incrementando: al abrir FINORA y al cambiar de mes/valor, las
     // cifras principales cuentan desde el valor anterior (o desde 0).
-    const FINORA_VERSION = '2.5.2';
-    const FINORA_APK_VERSION_CODE = 31;
+    const FINORA_VERSION = '2.5.3';
+    const FINORA_APK_VERSION_CODE = 32;
 
     // ===== Actualizaciones de FINORA =====
     // Manifiesto público version.json en el repo. Al publicar una versión
@@ -3741,6 +3738,7 @@ clover:`<g fill="#22C55E" stroke="#15803D" stroke-width="3"><circle cx="35" cy="
     }
 
     function finoraShowUpdateBanner() {
+      if (document.getElementById('finora-splash')) { setTimeout(finoraShowUpdateBanner, 700); return; }
       const m = finoraUpdateState.manifest;
       if (!finoraUpdateState.available || !m) return;
       try {
