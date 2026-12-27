@@ -370,7 +370,7 @@ async function main() {
   const serviceAccountJson = process.env.FIREBASE_SERVICE_ACCOUNT || '';
   const vapidPrivateKey = process.env.VAPID_PRIVATE_KEY || '';
   const vapidPublicKey = process.env.VAPID_PUBLIC_KEY || '';
-  const vapidSubject = process.env.VAPID_SUBJECT || 'https://guillermo2gamer.github.io/Finanzas-G2G/';
+  const vapidSubject = process.env.VAPID_SUBJECT || 'https://guillermo2gamer.github.io/FENORA_IA-G2G/';
   const testMode = process.env.PUSH_TEST === '1' || process.env.PUSH_TEST === 'true';
 
   if (!serviceAccountJson) {

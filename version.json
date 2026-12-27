@@ -1,19 +1,19 @@
 {
   "app": "FENORA IA",
-  "version": "2.5.9",
-  "webVersion": "2.5.9",
-  "apkVersion": "2.5.9",
-  "apkVersionCode": 38,
+  "version": "2.5.10",
+  "webVersion": "2.5.10",
+  "apkVersion": "2.5.10",
+  "apkVersionCode": 39,
   "releasedAt": "2026-12-27",
   "notes": [
-    "Cambio de nombre y mejora de interfaz."
+    "Mejora de actualizaciones."
   ],
-  "apkUrl": "https://guillermo2gamer.github.io/Finanzas-G2G/FENORA-IA-2.5.9.apk.b64.1",
-  "apkSha256": "fe8954db1c96fc36361941d96931af0b142c19317f72e429a9eb769cb4ffca78",
-  "webUrl": "https://guillermo2gamer.github.io/Finanzas-G2G/",
+  "apkUrl": "https://guillermo2gamer.github.io/FENORA_IA-G2G/FENORA-IA-2.5.10.apk.b64.1",
+  "apkSha256": "5f4071953aa29eb9827e2da31dda69d29c1046d48f4b63cacee929cdade3d5d0",
+  "webUrl": "https://guillermo2gamer.github.io/FENORA_IA-G2G/",
   "apkParts": [
-    "https://guillermo2gamer.github.io/Finanzas-G2G/FENORA-IA-2.5.9.apk.b64.1",
-    "https://guillermo2gamer.github.io/Finanzas-G2G/FENORA-IA-2.5.9.apk.b64.2",
-    "https://guillermo2gamer.github.io/Finanzas-G2G/FENORA-IA-2.5.9.apk.b64.3"
+    "https://guillermo2gamer.github.io/FENORA_IA-G2G/FENORA-IA-2.5.10.apk.b64.1",
+    "https://guillermo2gamer.github.io/FENORA_IA-G2G/FENORA-IA-2.5.10.apk.b64.2",
+    "https://guillermo2gamer.github.io/FENORA_IA-G2G/FENORA-IA-2.5.10.apk.b64.3"
   ]
 }

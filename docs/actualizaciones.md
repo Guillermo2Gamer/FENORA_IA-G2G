@@ -45,3 +45,5 @@ se conserva para reintentar sin descargar otra vez.
 Desde 2.5.2 el logo exacto blanco/dorado se usa en toda FENORA y el icono
 launcher Android cambia al logo nuevo tras la celebración de Año Nuevo
 (activity-alias, sin perder datos).
+
+El 2026-12-27 el repo se renombró a `FENORA_IA-G2G`; la URL Pages anterior `Finanzas-G2G` respondió 404 (sin redirect útil para el actualizador), por lo que 2.5.10 apunta al canal nuevo y esa instalación se hace manual una vez.

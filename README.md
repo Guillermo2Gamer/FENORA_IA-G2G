@@ -8,9 +8,9 @@
 
 Cuentas y tarjetas · Meses sin intereses · Presupuestos y metas · Avisos a tiempo · Asistente IA opcional · Temas sorpresa
 
-[![Versión 2.5.9](https://img.shields.io/badge/versi%C3%B3n-2.5.9-00c2ff?style=for-the-badge)](https://guillermo2gamer.github.io/Finanzas-G2G/descargar.html)
-[![Abrir FENORA](https://img.shields.io/badge/abrir-FENORA%20web%20%2F%20PWA-7c3aed?style=for-the-badge)](https://guillermo2gamer.github.io/Finanzas-G2G/)
-[![Descargar APK Android](https://img.shields.io/badge/Android-descargar%20APK-22c55e?style=for-the-badge)](https://guillermo2gamer.github.io/Finanzas-G2G/descargar.html)
+[![Versión 2.5.10](https://img.shields.io/badge/versi%C3%B3n-2.5.9-00c2ff?style=for-the-badge)](https://guillermo2gamer.github.io/FENORA_IA-G2G/descargar.html)
+[![Abrir FENORA](https://img.shields.io/badge/abrir-FENORA%20web%20%2F%20PWA-7c3aed?style=for-the-badge)](https://guillermo2gamer.github.io/FENORA_IA-G2G/)
+[![Descargar APK Android](https://img.shields.io/badge/Android-descargar%20APK-22c55e?style=for-the-badge)](https://guillermo2gamer.github.io/FENORA_IA-G2G/descargar.html)
 
 [✨ Funciones](#-funciones) · [📱 Android](#-android) · [🚀 Empezar](#-empezar) · [🔒 Privacidad](#-privacidad-y-tus-datos) · [💬 Soporte](#-soporte-y-contribuir)
 
@@ -114,15 +114,15 @@ La app Android suma lo que la web no puede: **lector de notificaciones bancarias
 - **Con Google**, se sincronizan en tu espacio privado en la nube para usar FENORA en varios dispositivos. Nadie más puede leerlos.
 - **No vendemos tus datos**, no hay publicidad y nunca te pedimos claves de tu banco.
 - Exporta o importa un respaldo **JSON** cuando quieras, y elimina tu cuenta y tus datos desde la app.
-- Lee la [Política de privacidad](https://guillermo2gamer.github.io/Finanzas-G2G/privacidad.html) y los [Términos](https://guillermo2gamer.github.io/Finanzas-G2G/terminos.html).
+- Lee la [Política de privacidad](https://guillermo2gamer.github.io/FENORA_IA-G2G/privacidad.html) y los [Términos](https://guillermo2gamer.github.io/FENORA_IA-G2G/terminos.html).
 
 ## 💬 Soporte y contribuir
 
-¿Algo falló, tienes una idea o quieres pedir una función? Escríbenos a **soporte.finora.ia@gmail.com** o abre un [issue](https://github.com/Guillermo2Gamer/Finanzas-G2G/issues). Incluye tu versión de FENORA (Ajustes → Actualizaciones) y una captura si puedes.
+¿Algo falló, tienes una idea o quieres pedir una función? Escríbenos a **soporte.finora.ia@gmail.com** o abre un [issue](https://github.com/Guillermo2Gamer/FENORA_IA-G2G/issues). Incluye tu versión de FENORA (Ajustes → Actualizaciones) y una captura si puedes.
 
 ## 📌 Estado y licencia
 
-FENORA IA está en desarrollo activo (v2.5.9) y se actualiza seguido. Es un **proyecto personal**: el código se comparte para que lo conozcas, todos los derechos reservados por su autor. No es asesoría financiera; FENORA te ayuda a ver tus números claros, las decisiones son tuyas.
+FENORA IA está en desarrollo activo (v2.5.10) y se actualiza seguido. Es un **proyecto personal**: el código se comparte para que lo conozcas, todos los derechos reservados por su autor. No es asesoría financiera; FENORA te ayuda a ver tus números claros, las decisiones son tuyas.
 
 ---
 

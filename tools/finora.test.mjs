@@ -2493,7 +2493,7 @@ T200(170, 'hsl blanco y negro', () => { const w = makeWorld(); assert.equal(w.hs
 T200(171, 'neón blanco perla icono visible', () => { const w = makeWorld(); const c = w.finoraNeonColors('#FFFFFF'); assert.equal(c.light, '#FFFFFF'); assert.notEqual(c.dark, '#FFFFFF'); });
 T200(172, 'neón color inválido cae azul seguro', () => { const w = makeWorld(); assert.match(w.finoraNeonBadgeStyle('x;evil'), /linear-gradient/); assert.ok(!w.finoraNeonBadgeStyle('x;evil').includes('evil')); });
 T200(173, 'badge imagen borde neón finito', () => { const w = makeWorld(); assert.match(w.finoraNeonImageBadgeStyle('#22C55E'), /padding:1px/); });
-T200(174, 'correo Android intent con fallback', () => { const w = makeWorld(); w.sandbox.window.location = { href: 'https://guillermo2gamer.github.io/Finanzas-G2G/' }; const h = w.finoraMailAppHref(); assert.match(h, /^intent:soporte\.finora\.ia@gmail\.com/); assert.match(h, /browser_fallback_url/); });
+T200(174, 'correo Android intent con fallback', () => { const w = makeWorld(); w.sandbox.window.location = { href: 'https://guillermo2gamer.github.io/FENORA_IA-G2G/' }; const h = w.finoraMailAppHref(); assert.match(h, /^intent:soporte\.finora\.ia@gmail\.com/); assert.match(h, /browser_fallback_url/); });
 T200(175, 'correo no Android mailto', () => { const w = makeWorld(); w.sandbox.navigator.userAgent = 'Mozilla/5.0 (Windows NT 10.0)'; assert.match(w.finoraMailAppHref(), /^mailto:soporte\.finora\.ia@gmail\.com/); });
 // 176-200 HTML, tutoriales, PC, accesibilidad, PWA
 T200(176, 'tutoriales 7 y pasos cortos', () => { const w = makeWorld(); assert.equal(w.FINORA_TUTORIALS.length, 7); for (const t of w.FINORA_TUTORIALS) for (const s of t.steps) assert.ok(s.text.length <= 190, `${t.name}: ${s.title}`); });
@@ -2723,7 +2723,7 @@ test('FINORA 2.1: logo completo sin fondo, dona barrido y versión en Ajustes', 
   assert.match(html, /@keyframes finoraLegendIn/);
   assert.match(html, /@keyframes finoraBarGrow/);
   // Versión hasta abajo en Configuración/Ajustes.
-  assert.match(html, /const FINORA_VERSION = '2\.5\.9';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.10';/);
   assert.match(html, /FENORA IA · Versión \$\{FINORA_VERSION\}/);
 });
 
@@ -2736,7 +2736,7 @@ test('Cuentas desplegables: débito comprimida por defecto, TDC abierta', () => 
   assert.match(html, /\$\{finoraDebitSectionExpanded \? appState\.debitAccounts\.map/);
   assert.match(html, /\$\{!finoraCreditSectionExpanded \? '' : appState\.creditCards\.length === 0/);
   assert.match(html, /toggleFinoraDebitSection,\n      toggleFinoraCreditSection,/);
-  assert.match(html, /const FINORA_VERSION = '2\.5\.9';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.10';/);
 });
 
 
@@ -2767,7 +2767,7 @@ test('FINORA 2.3.1: moneda desplegable y rendimientos integrados en Cuentas', ()
   const msiAt = html.indexOf('${finoraMsiPurchasesHtml()}', overview);
   assert.ok(overview > -1 && yieldAt > overview && yieldAt < msiAt);
   assert.doesNotMatch(html, /finora-yield-card glass-card/);
-  assert.match(html, /const FINORA_VERSION = '2\.5\.9';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.10';/);
 });
 
 test('FINORA 2.3.3: barras se llenan y números incrementan en Resumen, Categorías y Metas', () => {
@@ -2790,7 +2790,7 @@ test('FINORA 2.3.3: barras se llenan y números incrementan en Resumen, Categor�
   assert.match(html, /finoraCountUpHtml\('goalBalance-' \+ g\.id, calc\.currentBalance\)/);
   assert.match(html, /finoraCountUpHtml\('goalPct-' \+ g\.id, calc\.pct, '', 'pct'\)/);
   assert.match(html, /delete finoraCountUpPrev\[k\]/);
-  assert.match(html, /const FINORA_VERSION = '2\.5\.9';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.10';/);
 });
 
 
@@ -2801,7 +2801,7 @@ test('FINORA 2.3.5: sin diálogos nativos, confirmación propia FINORA', () => {
   assert.match(html, /confirmText: 'Sí, guardar', cancelText: 'No, cancelar', danger: true/);
   assert.match(html, /async function saveTransactionForm/);
   assert.match(html, /whitespace-pre-line/);
-  assert.match(html, /const FINORA_VERSION = '2\.5\.9';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.10';/);
 });
 
 test('FINORA 2.3.5: duplicado solo mismo día', () => {
@@ -2842,7 +2842,7 @@ test('FINORA 2.4.0: diseños temáticos por fecha y cumpleaños opcional', () =>
   assert.match(html, /Diseños temáticos/);
   assert.match(html, /previewFinoraSeasonTheme/);
   assert.match(html, /finoraSeasonBurst\(event\.clientX/);
-  assert.match(html, /const FINORA_VERSION = '2\.5\.9';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.10';/);
 });
 
 test('FINORA 2.4.3: splash estética FINORA con dibujos y gorro en el logo', () => {
@@ -2885,7 +2885,7 @@ test('FINORA 2.4.6: lector avisa correos bancarios y pide permiso si falta', () 
   assert.match(html, /correos bancarios/);
   assert.match(html, /Falta el permiso de notificaciones de FENORA/);
   assert.match(html, /requestFinoraNotificationPermission/);
-  assert.match(html, /const FINORA_VERSION = '2\.5\.9';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.10';/);
 });
 
 // --- Actualizaciones (2.4.7): comparador, manifiesto y decisión ---
@@ -2893,8 +2893,8 @@ function makeUpdateWorld() {
   const sandbox = { console };
   sandbox.globalThis = sandbox;
   vm.createContext(sandbox);
-  assert.match(html, /const FINORA_UPDATE_APK_PREFIX = 'https:\/\/guillermo2gamer\.github\.io\/Finanzas-G2G\/'/);
-  const code = "const FINORA_UPDATE_APK_PREFIX = 'https://guillermo2gamer.github.io/Finanzas-G2G/';\n" +
+  assert.match(html, /const FINORA_UPDATE_APK_PREFIX = 'https:\/\/guillermo2gamer\.github\.io\/FENORA_IA-G2G\/'/);
+  const code = "const FINORA_UPDATE_APK_PREFIX = 'https://guillermo2gamer.github.io/FENORA_IA-G2G/';\n" +
     ['finoraCompareVersions', 'finoraParseUpdateManifest', 'finoraIsUpdateAvailable'].map(extractFunction).join('\n') +
     '\n;globalThis.__api = { finoraCompareVersions, finoraParseUpdateManifest, finoraIsUpdateAvailable };';
   vm.runInContext(code, sandbox);
@@ -2917,7 +2917,7 @@ test('actualizaciones: manifiesto válido y saneado', () => {
   const m = finoraParseUpdateManifest({
     version: '2.4.8', webVersion: '2.4.8', apkVersion: '2.4.8', apkVersionCode: 27,
     releasedAt: '2026-12-27', notes: ['  Algo nuevo  ', '', 42, 'Otra cosa'],
-    apkUrl: 'https://guillermo2gamer.github.io/Finanzas-G2G/FINORA-IA.apk.b64',
+    apkUrl: 'https://guillermo2gamer.github.io/FENORA_IA-G2G/FINORA-IA.apk.b64',
     apkSha256: 'A'.repeat(64)
   });
   assert.equal(m.version, '2.4.8');
@@ -2952,8 +2952,8 @@ test('actualizaciones: decisión web vs app Android', () => {
 });
 
 test('FINORA 2.4.8: sistema de actualización en Ajustes, banner y tutorial', () => {
-  assert.match(html, /const FINORA_VERSION = '2\.5\.9';/);
-  assert.match(html, /const FINORA_APK_VERSION_CODE = 37;/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.10';/);
+  assert.match(html, /const FINORA_APK_VERSION_CODE = 39;/);
   assert.match(html, /version\.json/);
   assert.match(html, /Buscar actualización/);
   assert.match(html, /Actualización disponible/);
@@ -2966,7 +2966,7 @@ test('FINORA 2.4.8: sistema de actualización en Ajustes, banner y tutorial', ()
 
 test('actualizaciones: APK en partes base64 validadas', () => {
   const { finoraParseUpdateManifest } = makeUpdateWorld();
-  const base = 'https://guillermo2gamer.github.io/Finanzas-G2G/FINORA-IA.apk.b64';
+  const base = 'https://guillermo2gamer.github.io/FENORA_IA-G2G/FINORA-IA.apk.b64';
   const m = finoraParseUpdateManifest({
     version: '2.4.8', apkVersionCode: 27,
     apkParts: [base + '.1', base + '.2', 'https://ejemplo.com/x.apk.b64.3', base + '.3']
@@ -3023,8 +3023,8 @@ test('FINORA 2.4.8 regresión: Perfil incluye Fecha de cumpleaños y Ajustes no 
 
 
 test('FINORA 2.5.2: el APK descargado se borra solo después de actualizar', () => {
-  assert.match(html, /const FINORA_VERSION = '2\.5\.9';/);
-  assert.match(html, /const FINORA_APK_VERSION_CODE = 37;/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.10';/);
+  assert.match(html, /const FINORA_APK_VERSION_CODE = 39;/);
   assert.match(html, /setPendingUpdateVersionCode\?\.\(m\.apkVersionCode \|\| 0\)/);
   // Limpieza nativa en ambas rutas (Capacitor y manual), solo el APK de updates
   for (const rel of ['../../finora-apk/android/app/src/main/java/com/finoraia/app/MainActivity.java',
@@ -3170,13 +3170,24 @@ test('FINORA 2.5.8 lector: devolución no es gasto y se empareja', () => {
   }
   const html2 = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   assert.match(html2, /neto cero, no se registró nada/);
-  assert.match(html2, /FINORA_VERSION = '2\.5\.9'/);
+  assert.match(html2, /FINORA_VERSION = '2\.5\.10'/);
 });
 
-test('FENORA 2.5.9: nombre visible nuevo sin cambiar claves ni package', () => {
+test('FENORA 2.5.10: nombre visible nuevo sin cambiar claves ni package', () => {
   assert.match(html, /<title>FENORA IA/);
   assert.match(html, /FENORA IA · Versión \$\{FINORA_VERSION\}/);
-  assert.match(html, /const FINORA_VERSION = '2\.5\.9';/);
+  assert.match(html, /const FINORA_VERSION = '2\.5\.10';/);
   assert.match(html, /soporte\.finora\.ia@gmail\.com/);
   assert.equal((html.match(/(?<![A-Z0-9_-])FINORA(?![A-Z0-9_-])/g) || []).length, 1, 'solo queda FINORA IA como nombre por defecto heredado');
+});
+
+test('FENORA 2.5.10: canal de actualización tras renombre del repo', () => {
+  assert.match(html, /const FINORA_VERSION = '2\.5\.10';/);
+  assert.match(html, /FINORA_UPDATE_MANIFEST_URL = 'https:\/\/guillermo2gamer\.github\.io\/FENORA_IA-G2G\/version\.json'/);
+  assert.match(html, /FINORA_UPDATE_APK_PREFIX = 'https:\/\/guillermo2gamer\.github\.io\/FENORA_IA-G2G\/'/);
+  assert.ok(!html.includes('guillermo2gamer.github.io/Finanzas-G2G'));
+  const manifest = JSON.parse(readFileSync(new URL('../version.json', import.meta.url), 'utf8'));
+  assert.equal(manifest.version, '2.5.10');
+  assert.equal(manifest.apkVersionCode, 39);
+  for (const url of manifest.apkParts) assert.ok(url.startsWith('https://guillermo2gamer.github.io/FENORA_IA-G2G/'), url);
 });

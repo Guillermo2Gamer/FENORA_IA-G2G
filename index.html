@@ -3479,7 +3479,7 @@ clover:`<g fill="#22C55E" stroke="#15803D" stroke-width="3"><circle cx="35" cy="
       `);
     }
     function finoraOpenCloudInBrowser() {
-      const url = 'https://guillermo2gamer.github.io/Finanzas-G2G/';
+      const url = 'https://guillermo2gamer.github.io/FENORA_IA-G2G/';
       try {
         if (window.FinoraNative && typeof window.FinoraNative.openExternal === 'function') {
           window.FinoraNative.openExternal(url);
@@ -3609,16 +3609,16 @@ clover:`<g fill="#22C55E" stroke="#15803D" stroke-width="3"><circle cx="35" cy="
 
     // Dinero incrementando: al abrir FENORA y al cambiar de mes/valor, las
     // cifras principales cuentan desde el valor anterior (o desde 0).
-    const FINORA_VERSION = '2.5.9';
-    const FINORA_APK_VERSION_CODE = 37;
+    const FINORA_VERSION = '2.5.10';
+    const FINORA_APK_VERSION_CODE = 39;
 
     // ===== Actualizaciones de FENORA =====
     // Manifiesto público version.json en el repo. Al publicar una versión
     // nueva solo se sube ese archivo (y el APK) y FENORA avisa sola:
     // en web recarga sin caché vieja y en la app Android descarga el APK
     // nuevo y abre el instalador (Android pide confirmar, nunca silencioso).
-    const FINORA_UPDATE_MANIFEST_URL = 'https://guillermo2gamer.github.io/Finanzas-G2G/version.json';
-    const FINORA_UPDATE_APK_PREFIX = 'https://guillermo2gamer.github.io/Finanzas-G2G/';
+    const FINORA_UPDATE_MANIFEST_URL = 'https://guillermo2gamer.github.io/FENORA_IA-G2G/version.json';
+    const FINORA_UPDATE_APK_PREFIX = 'https://guillermo2gamer.github.io/FENORA_IA-G2G/';
     let finoraUpdateState = { status: 'idle', manifest: null, available: false, checkedAt: 0 };
 
     function finoraCompareVersions(a, b) {

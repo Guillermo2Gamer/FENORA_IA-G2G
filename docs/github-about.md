@@ -4,7 +4,7 @@
 FENORA IA — Tu dinero, claro antes de que venza. Finanzas personales con tarjetas, MSI, presupuestos, metas, avisos y temas sorpresa. Web/PWA y Android.
 
 **Website:**
-https://guillermo2gamer.github.io/Finanzas-G2G/
+https://guillermo2gamer.github.io/FENORA_IA-G2G/
 
 **Topics:**
 finanzas-personales, presupuesto, tarjetas-de-credito, meses-sin-intereses, pwa, android, javascript, firebase, finanzas, ahorro, gastos, mexico
